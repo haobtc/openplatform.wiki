@@ -1,8 +1,26 @@
-### Vendor(服务提供商) 需要的信息
+### Vendor(服务提供商)
+
+```lang=python
+class Vendor(Model):
+      name
+      secret          # Vendor服务器到Platform服务器(bixin.com)的鉴权
+      site_url
+      aes_key
+      callback_url 
+```
 * 名字
 * access_token, 一个平台和Vendor 共享的数据串，用于API访问, 可重复申请, 需要通过 /platform/token 获得，有超时时间
 * website_url,  平台通过  website_url + '?platform-sid=<sid>'  的方式访问Vendor网站, Vendor网站拿到 sid, 向平台请求API, 可以获得此用户的信息，如user id, username, fullname等
 * callback_url,  当有平台相关事件发生，比如用户通过Payment付款， 平台调用Vendor的callback_url 通知Vendor。
+
+### Vendor交互
+用户同Vendor交互的过程包括网站和币信App两部分， 网站交互过程
+1. 用户在bixin.com 网站, 点击连接进入/vendor/<name>/go, bixin.com 网站redirect 到 vendor.site_url?platform-sessionid=xxxx
+1. vendor网站拿到platform-sessionid, 调用 bixin.com 的api /platform/api/v1/user/session/<platform-sessionid> 获得用户信息
+
+Vendor 到Platform的鉴权
+1. 使用/platform/token?vendor=<name>&secret=<vendor.secret> 获得 access_token, 带有expired时间
+1. 使用上述获得的access_token 访问其他API
 
 ### Vendor Credit
 Vendor的信用额度,  内部Vendor的信用额度无限，外部Vendor的信用额度视情况而定
