@@ -1,8 +1,4 @@
-## Vendor (服务提供商)
-平台的API使用者, 业务提供者。第三方作为Vendor, 不能直接从用户资金做划转，需要先生成一个支付(Payment), 用户通过bixin.com的支付链接点击支付完成资金划转.
-
-
-### Vendor 需要的信息
+### Vendor(服务提供商) 需要的信息
 * 名字
 * access_token, 一个平台和Vendor 共享的数据串，用于API访问, 可重复申请, 需要通过 /platform/token 获得，有超时时间
 * website_url,  平台通过  website_url + '?platform-sid=<sid>'  的方式访问Vendor网站, Vendor网站拿到 sid, 向平台请求API, 可以获得此用户的信息，如user id, username, fullname等
