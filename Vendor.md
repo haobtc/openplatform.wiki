@@ -9,21 +9,21 @@ class Vendor(Model):
       callback_url 
 ```
 * 名字
-* access_token, 一个平台和Vendor 共享的数据串，用于API访问, 可重复申请, 需要通过 /platform/token 获得，有超时时间
-* website_url,  平台通过  website_url + '?platform-sid=<sid>'  的方式访问Vendor网站, Vendor网站拿到 sid, 向平台请求API, 可以获得此用户的信息，如user id, username, fullname等
+* site_url,  平台通过 site_url + '?platform-sid=<sid>'  的方式访问Vendor网站, Vendor网站拿到 sid, 向平台请求API, 可以获得此用户的信息，如user_id, username, fullname等
 * callback_url,  当有平台相关事件发生，比如用户通过Payment付款， 平台调用Vendor的callback_url 通知Vendor。
+* aes_key vendor交互过程中的数据加密的秘钥。
 
 ### Vendor交互
-用户同Vendor交互的过程包括网站和币信App两部分， 网站交互过程
+用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程
 1. 用户在bixin.com 网站, 点击连接进入/vendor/<name>/go, bixin.com 网站redirect 到 vendor.site_url?platform-sessionid=xxxx
-1. vendor网站拿到platform-sessionid, 调用 bixin.com 的api /platform/api/v1/user/session/<platform-sessionid> 获得用户信息
+2. vendor网站拿到platform-sessionid, 调用 bixin.com 的api /platform/api/v1/user/session/<platform-sessionid> 获得用户信息
 
-Vendor 到Platform的鉴权
-1. 使用/platform/token?vendor=<name>&secret=<vendor.secret> 获得 access_token, 带有expired时间
-1. 使用上述获得的access_token 访问其他API
+Vendor 到Platform的鉴权,获取平台和Vendor共享的数据串：access_token， 
+1. 使用/platform/token?vendor=<name>&secret=<vendor.secret> 获得access_token, 带有expired时间，可重复申请。
+2. 使用上述获得的access_token 访问其他API.
 
 ### Vendor Credit
-Vendor的信用额度,  内部Vendor的信用额度无限，外部Vendor的信用额度视情况而定
+Vendor的信用额度, Vendor的信用额度视情况而定。
 
 ### Vendor Fund
 Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减少，用户提现金额超过Fund余额+信用额度，则提现不能成功.
@@ -38,12 +38,13 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 ### 支付(Payment)
 用户经过确认然后支付给Vendor
 * 直接划转
-* 担保交易[TODO]
+* 担保交易
 
 ### 转账 
 用户和Vendor之间的资金流转
-* U2V, 用户发送money给Vendor, Deposit
-* V2U,  Vendor发送money给用户, Withdraw
+
+* user2vendor, 用户发送money给Vendor, Deposit
+* vendor2user,  Vendor发送money给用户, Withdraw
 
 ## Vendor 常见用例
 
@@ -51,9 +52,10 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 * 交易所,  不同货币的充值和提现.
 * 矿池,  不需要充值，只提现
 * B2C,  Vendor是B, 用户充值，获得商品，正常情况下不需要提现，只有退货(refund)情况才需要提现, 平台需要提供担保.
-* 
+
 ## RESTful API 列表
-API 主要参照微信API的方式,  /platform/api/v1 开头的URL都需要携带access_token访问,  access_token 通过 /platform/token 访问，需要预存 vendor id 和 secret
+
+API 主要参照微信API的方式,  /platform/api/v1 开头的URL都需要携带access_token访问,  access_token 通过 /platform/token 访问，需要预存 vendor_id 和 secret
 
 ### Token
 
