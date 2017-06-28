@@ -1,25 +1,30 @@
 ### Vendor(服务提供商)
 
+### Vendor信息
+
 ```lang=python
 class Vendor(Model):
       name
-      secret          # Vendor服务器到Platform服务器(bixin.com)的鉴权
+      secret          
       site_url
       aes_key
       callback_url 
 ```
-* 名字
-* site_url,  平台通过 site_url + '?platform-sid=<sid>'  的方式访问Vendor网站, Vendor网站拿到 sid, 向平台请求API, 可以获得此用户的信息，如user_id, username, fullname等
-* callback_url,  当有平台相关事件发生，比如用户通过Payment付款， 平台调用Vendor的callback_url 通知Vendor。
-* aes_key vendor交互过程中的数据加密的秘钥。
+* name(具有唯一性)
+* site_url(平台通过site_url + '?platform-sid=<sid>'的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API, 可以获得此用户的信息，如user_id, username, fullname等)
+* callback_url(当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor)
+* aes_key(vendor交互过程中的数据加密的秘钥)。
 
 ### Vendor交互
-用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程
-1. 用户在bixin.com 网站, 点击连接进入/vendor/<name>/go, bixin.com 网站redirect 到 vendor.site_url?platform-sessionid=xxxx
-2. vendor网站拿到platform-sessionid, 调用 bixin.com 的api /platform/api/v1/user/session/<platform-sessionid> 获得用户信息
 
-Vendor 到Platform的鉴权,获取平台和Vendor共享的数据串：access_token， 
-1. 使用/platform/token?vendor=<name>&secret=<vendor.secret> 获得access_token, 带有expired时间，可重复申请。
+用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程： 
+
+1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`. 
+2. vendor.site_url网站拿到platform-sessionid, 调用api:`https://bixin.com/platform/api/v1/user/session/<platform-sessionid>`便可获得用户信息。
+
+获取Vendor到Bixin共享数据串的凭证：access_token： 
+
+1. 使用`https://bixin.com/platform/token?vendor=<vendor.name>&secret=<vendor.secret>`,获得access_token(带有expired时间，可重复申请).
 2. 使用上述获得的access_token 访问其他API.
 
 ### Vendor Credit
@@ -36,7 +41,8 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 * 提现, Vendor向用户发送money
 
 ### 支付(Payment)
-用户经过确认然后支付给Vendor
+用户经过确认然后支付给Vendor,可用于以下用途： 
+
 * 直接划转
 * 担保交易
 
@@ -48,10 +54,9 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 
 ## Vendor 常见用例
 
-* 理财，用户在Vendor上充值，生成利息后提现。需要同一种货币的充值和提现功能
-* 交易所,  不同货币的充值和提现.
-* 矿池,  不需要充值，只提现
-* B2C,  Vendor是B, 用户充值，获得商品，正常情况下不需要提现，只有退货(refund)情况才需要提现, 平台需要提供担保.
+* 理财，用户在Vendor上充值，生成利息后提现。需要同一种货币的充值和提现功能。
+* 矿池,  不需要充值，只提现。
+* B2C,  Vendor是B, 用户充值，获得商品，正常情况下不需要提现，只有退货(refund)情况才需要提现, 平台需要提供担保。
 
 ## RESTful API 列表
 

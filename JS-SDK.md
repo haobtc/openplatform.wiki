@@ -1,6 +1,6 @@
 ## 使用
 ### 准备
-首先需要注册bixin开放平台，获得vendorId, token和secret
+首先需要注册bixin开放平台，获得vendor_name, token和secret
 
 引入 js文件和配置
 
@@ -23,7 +23,7 @@ bixin.config({
 https://mp.weixin.qq.com/wiki/7/aaa137b55fb2e0456bf8dd9148dd613f.html#.E9.99.84.E5.BD.951-JS-SDK.E4.BD.BF.E7.94.A8.E6.9D.83.E9.99.90.E7.AD.BE.E5.90.8D.E7.AE.97.E6.B3.95
 * Bot server 通过/platform/api/v1/ticket/jsapi  获得jssdk_ticket(7200秒缓存)
 
-* 使用 nonce, timestamp, jssdk_ticket, callback_url 拼接起来获得签名
+* 使用 nonce, timestamp, jssdk_ticket, callback_url拼接起来获得签名
 
 
 ### 验证成功则调用 ready
