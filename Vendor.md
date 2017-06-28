@@ -18,11 +18,11 @@ class Vendor(Model):
 用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程： 
 
 1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`. 
-2. vendor.site_url网站拿到platform-sessionid, 调用api:`https://bixin.com/platform/api/v1/user/session/<platform-sessionid>`便可获得用户信息。
+2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息。
 
 获取Vendor到Bixin共享数据串的凭证：access_token： 
 
-1. 使用`https://bixin.com/platform/token?vendor=<vendor.name>&secret=<vendor.secret>`,获得access_token(带有expired时间，可重复申请).
+1. 使用 `https://bixin.com/platform/token?vendor=<vendor.name>&secret=<vendor.secret>` 获得access_token(带有expired时间，可重复申请).
 2. 使用上述获得的access_token 访问其他API.
 
 ### Vendor Credit
@@ -58,12 +58,12 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 
 ## RESTful API 列表
 
-API 主要参照微信API的方式,  /platform/api/v1 开头的URL都需要携带access_token访问,  access_token 通过 /platform/token 访问，需要预存 vendor_id 和 secret
+API 主要参照微信API的方式,  `https://bixin.com//platform/api/v1` 开头的URL都需要携带access_token访问,  access_token 通过 `https://bixin.com/platform/token` 访问，需要预存 vendor_name 和 secret。
 
 ### Token
 
 #### GET /platform/token
-使用vendor id 和secret 获得access_token
+使用vendor name 和secret 获得access_token
 
 参数：
 
