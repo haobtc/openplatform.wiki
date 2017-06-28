@@ -134,7 +134,7 @@ bixin.previewImage({
 });
 ```
 
-###上传图片
+### 上传图片
 
 ```lang=javascript
 bixin.uploadImage({

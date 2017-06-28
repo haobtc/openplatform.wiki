@@ -1,5 +1,3 @@
-### Vendor(服务提供商)
-
 ### Vendor信息
 
 ```lang=python
@@ -11,7 +9,7 @@ class Vendor(Model):
       callback_url 
 ```
 * name(具有唯一性)
-* site_url(平台通过site_url + '?platform-sid=<sid>'的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API, 可以获得此用户的信息，如user_id, username, fullname等)
+* site_url(平台通过site_url + '?platform-sid=<sid>'的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等)
 * callback_url(当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor)
 * aes_key(vendor交互过程中的数据加密的秘钥)。
 
