@@ -1,24 +1,27 @@
-### Vendor信息
+### 创建Vendor
 
-```lang=python
-class Vendor(Model):
-      name
-      secret          
-      site_url
-      aes_key
-      callback_url 
-```
-* name(具有唯一性)
-* site_url(平台通过site_url + '?platform-sid=<sid>'的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等)
-* callback_url(当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor)
-* aes_key(vendor交互过程中的数据加密的秘钥)。
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| 应用账号(App Account)| 必填. 账号唯一.| 
+| 应用名字(App Name)   | 必填.| 
+| 应用图标(App Icon)| 选填. | 
+| 应用描述(App Description)| 选填. | 
+| 网站网址(Site URL)| 选填. 平台通过 `site_url + '?platform-sid=<sid>'` 的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等|
+| 回调网址(Callback URL)| 选填. 当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor| 
+| Bot回调网址(Bot Callback URL)|选填.| 
+
+创建后可以获得vendor的相关信息： 
+
+* Vendor Secret: 获取和Vendor交互的access_token
+* Vendor AES Key：Vendor交互过程中的数据加密的秘钥
+* Bot Access Token：和bot交互的Token
 
 ### Vendor交互
 
 用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程： 
 
-1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`. 
-2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息。
+1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`
+2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息
 
 获取Vendor到Bixin共享数据串的凭证：access_token： 
 
@@ -58,123 +61,374 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 
 ## RESTful API 列表
 
-API 主要参照微信API的方式,  `https://bixin.com//platform/api/v1` 开头的URL都需要携带access_token访问,  access_token 通过 `https://bixin.com/platform/token` 访问，需要预存 vendor_name 和 secret。
+__API中 `https://bixin.com/platform/api/v1` 开头的URL都需要携带access_token访问__
+
+access_token 可以通过请求 `https://bixin.com/platform/token` 获得，需要预存vendor_name和secret。
 
 ### Token
 
-#### GET /platform/token
-使用vendor name 和secret 获得access_token
+获取Token 
 
-参数：
+``` 
+GET https://bixin.com/platform/api/v1/token?vendor_name=your-vendor-name&secret=your-vendor-secret
+```
 
-* vendor 
-* secret  
+返回: 
+
+```json
+{
+	'access_token': 'token-string', 
+	'expire_in': 86400*3
+}
+``` 
 
 ### 用户
 
-#### POST /platform/api/v1/user/:userid/fund
-更新用户的显示余额
+#### 更新用户的显示余额
+
+``` 
+POST https://bixin.com/platform/api/v1/user/:userid/fund
+```
 
 参数：
 
-* :userid
-* currency
-* amount
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| currency | 必填(BTC、CNY).| 
+| cash | 必填.| 
+| hold | 选填.| 
 
-#### GET /platform/api/v1/user/list 
-获得绑定Vendor的用户列表
+返回： 
 
+```
+{
+	'currency': 'your-currency',
+	'cash': 'your-updated-cash',
+	'hold': 'your-updated-hold'
+}
+```
+
+#### 获得绑定Vendor的用户列表
+
+```
+ GET https://bixin.com/platform/api/v1/user/list 
+```
 参数：
 
-* offset[default 0]
-* limit[default 100]
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| offset | default 0 | 
+| limit | default 100 |
 
-#### GET /platform/api/v1/user/:userid 
-获得用户信息
+返回： 
 
-参数： 
+```
+{
+	'offset': 'your-offset',
+	'has_more': True,
+	'items': [ .... ]
+}
+```
 
-* :userid
+#### 获得用户信息
 
-#### GET /platform/api/v1/user/session/:sid 
-通过platformapi-sid 获得用户信息
+```
+GET https://bixin.com/platform/api/v1/user/:userid 
+```
 
-参数： 
+返回： 
 
-* :sid
+```
+{
+	'id': user.id,
+	'username': user.username,
+	'fullname': user.fullname,
+	    
+	'vendor.BTC.cash': '',
+	'vendor.BTC.hold': '',
+	'vendor.CNY.cash': '',
+	'vendor.CNY.hold': '',
+	    
+	'wallet.cny': '',
+	'wallet.btc': '', 
+	'financing.btc': ''
+}
+```
+
+#### 通过platformapi-sid获得用户信息
+
+```
+GET https://bixin.com/platform/api/v1/user/session/:sid 
+```
+
+返回： 
+
+```
+{
+	'id': user.id,
+	'username': user.username,
+	'fullname': user.fullname,
+	    
+	'vendor.BTC.cash': '',
+	'vendor.BTC.hold': '',
+	'vendor.CNY.cash': '',
+	'vendor.CNY.hold': '',
+	    
+	'wallet.cny': '',
+	'wallet.btc': '', 
+	'financing.btc': ''
+}
+```
 
 ### 转账(Transfer)
 
-#### POST /platform/api/v1/withdraw/create
-提现给用户
+#### 用户提现
 
-参数： 
-
-* user
-* currency
-* amount
-* note [optional]
-* client_uuid
-
-#### POST /platform/api/v1/deposit/create
-用户充值到Vendor,  只有内部Vendor才能调用, 第三方只能调用payment接口
-
-参数： 
-
-* user
-* currency
-* amount
-* note [optional]
-* client_uuid
-
-#### GET /platform/api/v1/transfer/list
-获得Vendor全部转账列表
+``` 
+POST https://bixin.com/platform/api/v1/withdraw/create
+```
 
 参数：
 
-* offset[default 0]
-* limit[default 100]
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| user | 必填，数字 | 
+| currency | 必填 | 
+| amount | 必填 | 
+| client_uuid | 必填 | 
+| reply_transfer_id | 选填 | 
+| note | 选填 | 
+| category | 选填 | 
+| args | 选填 | 
 
-#### GET /platform/api/v1/transfer/:transferid
-获得某个转账信息
+返回： 
 
-参数：
+```
+{
 
-* :transferid
+    'id': '',
+    'vendor': 'vendor-name',
+    'currency': 'your-currency',
+    'user.id': '',
+    'amount': '',
+    'note': '',
+    'category': '',
+    'client_uuid': 'client_uuid',
+    'args': '',
+    'status': '',
+    'reply_transfer_id': ''
+}
+```
+
+#### 用户充值到Vendor
+
+只有内部Vendor才能调用, 第三方只能调用payment接口
+
+``` 
+POST https://bixin.com/platform/api/v1/deposit/create
+```  
+
+参数： 
+
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| user | 必填，数字 | 
+| currency | 必填 | 
+| amount | 必填 | 
+| client_uuid | 必填 | 
+| reply_transfer_id | 选填 | 
+| note | 选填 | 
+| category | 选填 | 
+| args | 选填 | 
+
+返回： 
+
+```
+{
+    'id': '',
+    'vendor': 'vendor-name',
+    'currency': 'your-currency',
+    'user.id': '',
+    'amount': '',
+    'note': '',
+    'category': '',
+    'client_uuid': 'client_uuid',
+    'args': '',
+    'status': '',
+    'reply_transfer_id': ''
+}
+```
+
+
+#### 获得Vendor全部转账列表
+
+```
+GET https://bixin.com/platform/api/v1/transfer/list?params1=params1&.....
+```
+
+查询参数:
+
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| offset | 选填。 default 0 | 
+| limit | 选填。 default 100 | 
+| order | 选填。 default asc | 
+| status | 选填。 'ADMIN_REQUIRED'、'ADMIN_DENIED'、'SUCCESS'。 default is all | 
+| type | 选填。 'deposit', 'withdraw' | 
+
+
+返回： 
+
+```
+{
+	'offset': 0,
+	'has_more': True,
+	'items': [ ..... ]
+}
+```
+
+
+#### 获得某个转账信息
+
+```
+GET https://bixin.com/platform/api/v1/transfer/:transferid
+```
+
+返回： 
+
+```
+{
+    'id': '',
+    'vendor': 'vendor-name',
+    'currency': 'your-currency',
+    'user.id': '',
+    'amount': '',
+    'note': '',
+    'category': '',
+    'client_uuid': 'client_uuid',
+    'args': '',
+    'status': '',
+    'reply_transfer_id': ''
+}
+```
 
 ### 支付
-#### POST /platform/api/v1/payment/create 
-Vendor 请求一个用户付款
+#### Vendor 请求一个用户付款
 
-参数： 
-
-* user
-* currency
-* amount
-* client_uuid
-* ttl [optional] 在10-3600之间
-* note [optional]
-
-#### POST /platform/api/v1/payment/:uuid/refund 
-支付退款
+```
+POST https://bixin.com/platform/api/v1/payment/create 
+```
 
 参数：
 
-* :uuid payment uuid
-* client_uuid
-* note [optional]
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| currency | 必填， 数值是： 'BTC' | 
+| user | 必填。 数字 | 
+| vendor | 选填。 vendro name or id  | 
+| amount | 必填 | 
+| client_uuid | 必填 |  
+| ttl | 选填。在10-3600之间， default is 1800 |  
+| note | 选填。 |  
 
-#### GET /platform/api/v1/payment/list 
-获得支付的列表
+返回： 
+
+```
+{
+	'uuid': '',
+	'status': '',
+	'currency': '',
+	'user_id': '',
+	'amount': '',
+	'client_uuid': '',
+	'note': '',
+}
+```
+
+如果重复提交则返回： 
+
+```
+{
+	'uuid': '',
+	'status': '',
+	'currency': '',
+	'user_id': '',
+	'amount': '',
+	'client_uuid': '',
+	'note': '',
+	'exist': True 
+}
+```
+
+
+#### 支付退款
+
+```
+POST https://bixin.com/platform/api/v1/payment/:uuid/refund 
+```
 
 参数：
 
-* offset[default 0]
-* limit[default 20]
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| uuid | 必填。 payment uuid | 
+| note | 选填|
 
-#### GET /platform/api/v1/payment/:uuid/
-获得一个payment的详情
+返回： 
+
+```
+{
+	'uuid': '',
+	'status': '',
+	'currency': '',
+	'user_id': '',
+	'amount': '',
+	'client_uuid': '',
+	'note': '',
+}
+```
+
+#### 获得支付的列表
+
+```
+GET https://bixin.com/platform/api/v1/payment/list 
+```
 
 参数：
 
-* :uuid
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| offset | default 0 | 
+| limit | default 20 |
+
+返回： 
+
+```
+{
+	'offset': 0,
+	'has_more': True,
+	'items': [ ..... ]
+}
+```
+
+
+#### 获得一个payment的详情
+
+```
+GET https://bixin.com/platform/api/v1/payment/:uuid/
+```
+
+返回： 
+
+
+```
+{
+	'uuid': '',
+	'status': '',
+	'currency': '',
+	'user_id': '',
+	'amount': '',
+	'client_uuid': '',
+	'note': '',
+}
+```

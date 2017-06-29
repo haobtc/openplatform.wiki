@@ -1,18 +1,8 @@
-## Bot信息
-
-```lang=python
-class Bot(Model):
-       name
-       vendor
-       callback_url
-       aes_key
-```
-
 ## 使用
 #### Bot 中打开WebView
 从和Bot的对话界面打开Menu和Select中的链接，可以附带加密后的用户信息，这样bot server可以解密获得用户登录信息。
 
-* App打开URL：`bixin://webview_auth?url=http://aa.com&bot_target=bot_target`,  会先调用API `<im server>/api/v2/user.bot.webviewSid?bot_id=xxx&url=http://aa.com`， im server加密用户信息： 
+* App打开URL：`bixin://webview_auth?url=http://aa.com&bot_target=bot_target`,  会先调用API `<im server>/api/v2/user.bot.webviewSid?bot_id=xxx&url=http://aa.com`，im server加密用户信息： 
 
 ```python 
 enc = AES.encrypt(bot.aes_key, 
