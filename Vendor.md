@@ -2,11 +2,11 @@
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
-| 应用账号| 必填. 账号唯一.| 
-| 应用名字 | 必填.| 
-| 应用图标| 选填. | 
-| 应用描述| 选填. | 
-| 网站网址| 选填. 平台通过 `site_url + '?platform-sid=<sid>'` 的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等|
+| 应用账号   | 必填. 账号唯一.| 
+| 应用名字   | 必填.| 
+| 应用图标   | 选填. | 
+| 应用描述   | 选填. | 
+| 网站网址   | 选填. 平台通过 `site_url + '?platform-sid=<sid>'` 的方式访问Vendor网站,Vendor网站可拿到sid|
 | 回调网址| 选填. 当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor| 
 | Bot回调网址|选填.| 
 
@@ -75,7 +75,7 @@ GET https://bixin.com/platform/api/v1/token?vendor_name=your-vendor-name&secret=
 
 返回: 
 
-```json
+```
 {
 	'access_token': 'token-string', 
 	'expire_in': 86400*3
