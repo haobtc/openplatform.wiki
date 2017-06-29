@@ -2,13 +2,13 @@
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
-| 应用账号(App Account)| 必填. 账号唯一.| 
-| 应用名字(App Name)   | 必填.| 
-| 应用图标(App Icon)| 选填. | 
-| 应用描述(App Description)| 选填. | 
-| 网站网址(Site URL)| 选填. 平台通过 `site_url + '?platform-sid=<sid>'` 的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等|
-| 回调网址(Callback URL)| 选填. 当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor| 
-| Bot回调网址(Bot Callback URL)|选填.| 
+| 应用账号| 必填. 账号唯一.| 
+| 应用名字 | 必填.| 
+| 应用图标| 选填. | 
+| 应用描述| 选填. | 
+| 网站网址| 选填. 平台通过 `site_url + '?platform-sid=<sid>'` 的方式访问Vendor网站,Vendor网站拿到sid, 向平台请求API,可以获得此用户的信息，如user_id, username, fullname等|
+| 回调网址| 选填. 当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor| 
+| Bot回调网址|选填.| 
 
 创建后可以获得vendor的相关信息： 
 
