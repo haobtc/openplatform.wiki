@@ -1,17 +1,16 @@
-## 使用
 所有的bot消息中间均采用了AES加密，加密的秘钥可以在之前创建的Vendor中找到。 
 
-### 打开Webview
+##1. 打开Webview
 
 从和Bot的对话界面打开Menu和Select按钮或者事件，币信Bot可以处理两种不同的WebView事件： 
 
-#### 不携带用户信息
+### 不携带用户信息
 
 相关流程如下： 
 
  * App内点击事件 ```bixin://webview/?url=http://your-define-website.com```, WebView会直接打开 ```http://your-define-website.com```
 
-#### 携带用户信息
+### 携带用户信息
 App会先调用币信服务器的API并加密用户信息，返回携带用户信息的bot-token。之后webview会跳转到自定义的url中。您可以通过解密bot-token来获取用户的相关信息。
 
 相关流程如下：
@@ -36,5 +35,5 @@ http://your-define-website.com?bot-token=<enc>
 
 * Bot server通过AES key解密bot-token获得登录后的userId, userTargetId
 
-### Bot 发送消息给用户[TODO]
+##2. Bot 发送消息给用户[TODO]
 
