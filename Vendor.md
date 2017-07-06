@@ -50,7 +50,7 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 ### 转账 
 用户和Vendor之间的资金流转
 
-* user2vendor, 用户发送money给Vendor, Deposit
+* user2vendor, 用户发送money给Vendor, Deposit, 第三方Vendor不能直接划转一个用户的账户，需要通过Payment.
 * vendor2user,  Vendor发送money给用户, Withdraw
 
 ## Vendor 常见用例
@@ -94,6 +94,7 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | currency | 必填(BTC、CNY).| 
 | cash | 必填.| 
 | hold | 选填.| 
@@ -139,16 +140,16 @@ GET https://bixin.com/platform/api/v1/user/:userid
 
 返回： 
 
-```
+```json
 {
-	'id': user.id,
-	'username': user.username,
-	'fullname': user.fullname,
+	"id": user.id,
+	"username": "user.username",
+	"fullname": "user.fullname",
 	    
-	'vendor.BTC.cash': '',
-	'vendor.BTC.hold': '',
-	'vendor.CNY.cash': '',
-	'vendor.CNY.hold': ''
+	"vendor.BTC.cash": "",
+	"vendor.BTC.hold": "",
+	"vendor.CNY.cash": "",
+	"vendor.CNY.hold": ""
 }
 ```
 
@@ -278,6 +279,7 @@ POST https://bixin.com/platform/api/v1/payment/create
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | currency | 必填， 数值是： 'BTC' | 
 | user | 必填。 数字 | 
 | vendor | 选填。 vendro name or id  | 
@@ -326,6 +328,7 @@ POST https://bixin.com/platform/api/v1/payment/:uuid/refund
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | uuid | 必填。 payment uuid | 
 | note | 选填|
 
@@ -353,6 +356,7 @@ GET https://bixin.com/platform/api/v1/payment/list
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | offset | default 0 | 
 | limit | default 20 |
 
