@@ -117,6 +117,7 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token|
 | offset | default 0 | 
 | limit | default 100 |
 
@@ -147,11 +148,7 @@ GET https://bixin.com/platform/api/v1/user/:userid
 	'vendor.BTC.cash': '',
 	'vendor.BTC.hold': '',
 	'vendor.CNY.cash': '',
-	'vendor.CNY.hold': '',
-	    
-	'wallet.cny': '',
-	'wallet.btc': '', 
-	'financing.btc': ''
+	'vendor.CNY.hold': ''
 }
 ```
 
@@ -172,11 +169,7 @@ GET https://bixin.com/platform/api/v1/user/session/:sid
 	'vendor.BTC.cash': '',
 	'vendor.BTC.hold': '',
 	'vendor.CNY.cash': '',
-	'vendor.CNY.hold': '',
-	    
-	'wallet.cny': '',
-	'wallet.btc': '', 
-	'financing.btc': ''
+	'vendor.CNY.hold': ''
 }
 ```
 
@@ -192,6 +185,7 @@ POST https://bixin.com/platform/api/v1/withdraw/create
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | user | 必填，数字 | 
 | currency | 必填 | 
 | amount | 必填 | 
@@ -219,46 +213,6 @@ POST https://bixin.com/platform/api/v1/withdraw/create
     'reply_transfer_id': ''
 }
 ```
-
-#### 用户充值到Vendor
-
-只有内部Vendor才能调用, 第三方只能调用payment接口
-
-``` 
-POST https://bixin.com/platform/api/v1/deposit/create
-```  
-
-参数： 
-
-| 名称(name) | 描述(description) |
-| --------- | ----------------- |
-| user | 必填，数字 | 
-| currency | 必填 | 
-| amount | 必填 | 
-| client_uuid | 必填 | 
-| reply_transfer_id | 选填 | 
-| note | 选填 | 
-| category | 选填 | 
-| args | 选填 | 
-
-返回： 
-
-```
-{
-    'id': '',
-    'vendor': 'vendor-name',
-    'currency': 'your-currency',
-    'user.id': '',
-    'amount': '',
-    'note': '',
-    'category': '',
-    'client_uuid': 'client_uuid',
-    'args': '',
-    'status': '',
-    'reply_transfer_id': ''
-}
-```
-
 
 #### 获得Vendor全部转账列表
 
@@ -270,6 +224,7 @@ GET https://bixin.com/platform/api/v1/transfer/list?params1=params1&.....
 
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
+| access_token | API Token |
 | offset | 选填。 default 0 | 
 | limit | 选填。 default 100 | 
 | order | 选填。 default asc | 
