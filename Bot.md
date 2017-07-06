@@ -8,15 +8,14 @@
 
 相关流程如下： 
 
- * App内点击事件 ```bixin://webview/?url=http://your-define-website.com```, WebView会直接打开 ```http://your-define-website.com```
+ * WebView会直接打开 ```http://your-define-website.com```
 
 ### 携带用户信息
-App会先调用币信服务器的API并加密用户信息，返回携带用户信息的bot-token。之后webview会跳转到自定义的url中。您可以通过解密bot-token来获取用户的相关信息。
+APP在打开Bot提供的URL时，会先将用户的信息加密加入到URL中，webview打开此URL，Vendor获得bot-token并解密获得用户信息，劫持方不掌握密钥无法获得用户信息。
 
 相关流程如下：
 
-* App打开URL：`bixin://webview_auth?url=http://your-define-website.com&bot_target=bot_target`,  会先调用API `<im server>/api/v2/user.bot.webviewSid?bot_id=xxx&url=http://your-define-website.com`，im server加密用户信息： 
-
+* IM服务器加密
 ```python 
 
 enc = AES.encrypt(vendor.aes_key, 
