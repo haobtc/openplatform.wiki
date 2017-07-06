@@ -3,7 +3,7 @@
 详情请参照 [[ 开放平台介绍 ]]
 
 如有问题可以加入币信app群 “币信开放平台”讨论。群号11139，
-[[https://github.com/haobtc/openplatform/blob/master/Screenshot_20170706-173651-01.jpeg|alt=币信开放平台]]
+![扫描二维码](https://github.com/haobtc/openplatform/blob/master/Screenshot_20170706-173651-01.jpeg)
 
 到[这里](https://im.bixin.com) 下载币信app
 
