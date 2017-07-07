@@ -1,40 +1,81 @@
 ## 使用
-### 准备
-首先需要注册bixin开放平台，获得vendor_name, token和secret
+### 申请账号
+登陆币信开放平台，注册开发者账号。
+申请获得第三方vendor所需的vendor_name（全网唯一）, token和secret。
 
-引入 js文件和配置
+### 引入js文件和配置
 
-```lang=html
+```html
 <script src="//bixin.com/static/js/bixin-js.1.0.0.js"></script>
 <script>
 bixin.config({
   debug: true,
-  vendorName: '....',    // vendor的name
-  timestamp: 'timestamp',
-  nonce: 'nonce',
-  signature: 'signature',
-  callback: 'vendor callback url'
+  vendorName: 'my_first_bixin_app', //vendor的名字，全网唯一
+  timestamp: '1499394832', //生成签名的时间戳
+  nonce: 'CgQLBgEA', //生成签名的随机串
+  signature: 'da39a3ee5e6b4b0d3255bfef95601890afd80709', //签名，方法参见下条
+  url: 'https://my.app.com/callback', //vendor的callback地址
   jsApiList: ['openPay'], // 需要调用的api名字列表，如果有不支持的API，则调用bixin.error();
 });
 </script>
 ```
 
-签名方法参照微信：
-https://mp.weixin.qq.com/wiki/7/aaa137b55fb2e0456bf8dd9148dd613f.html#.E9.99.84.E5.BD.951-JS-SDK.E4.BD.BF.E7.94.A8.E6.9D.83.E9.99.90.E7.AD.BE.E5.90.8D.E7.AE.97.E6.B3.95
-* Bot server 通过/platform/api/v1/ticket/jsapi  获得jssdk_ticket(7200秒缓存)
+### 签名方法
+1. 使用vendor的access_token访问 https://bixin.com/platform/api/v1/ticket/jsapi 获得jssdk_ticket（有效期7200秒）。
+2. 将nonce, timestamp, jssdk_ticket, callback_url拼接起来获得签名。拼接时，首先对这四个参数进行字典排序，然后使用url键值对的格式将参数拼接成字符串（key_1=value_1&key_2=value_2...），参数名均为小写。最后使用SHA1对生成的字符串进行加密，即可获得认证所需要的签名。
 
-* 使用 nonce, timestamp, jssdk_ticket, callback_url拼接起来获得签名
+### 签名示例
+1. 有如下参数用于生成签名
+```python
+nonce = 'CgQLBgEA'
+timestamp = 1499394832
+jssdk_ticket = 'c1b9a4461e1c7574e4bd6c2e0d343c81d7e142b5'
+url = 'https://my.app.com/callback'
+```
 
+2. 生成签名所需的字符串，如下:
+```python
+"jssdk_ticket=c1b9a4461e1c7574e4bd6c2e0d343c81d7e142b5&nonce=CgQLBgEA&timestamp=1499394832&url=https://my.app.com/callback"
+```
+
+3. 对上面的字符串进行SHA1签名，得到signature:
+```python
+'43bf92b35718572e4f495307afc484c12ebc7465'
+```
+
+4. python代码示例
+```python
+import hashlib
+import urllib
+
+def create_signature(**kw):
+    params = sorted(kw.items())
+    url_encode = urllib.urlencode(params)
+
+    h = hashlib.sha1()
+    h.update(url_encode)
+    sig = h.hexdigest()
+    return sig
+
+signature = create_signature(
+    nonce='CgQLBgEA',
+    timestamp='1499394832',
+    jssdk_ticket='c1b9a4461e1c7574e4bd6c2e0d343c81d7e142b5',
+    url='https://my.app.com/callback'
+)
+```
+
+成功获得签名后即可开始调用jssdk。
 
 ### 验证成功则调用 ready
-```lang=javascript
+```javascript
 bixin.ready(function() {
 // ....
 });
 ```
 
 ### 验证和各种失败
-```lang=javascript
+```javascript
 bixin.error(function(res) {
  // TODO
 });
@@ -76,7 +117,7 @@ bixin.scanQRCode({
 ## 选择联系人
 ### 弹出选择联系人界面
 
-```lang=javascript
+```javascript
 bixin.chooseContact({
     type: "user",   // 支持 "user", "group", "bot"
     success: function(res) {
@@ -93,6 +134,3 @@ bixin.chooseContact({
     }
 });
 ```
-
-## TODO: 转发
-在webview的菜单，点转发，则弹出对话选择列表，选定一个对话则发送消息到对话
