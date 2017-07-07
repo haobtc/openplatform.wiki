@@ -152,13 +152,13 @@ GET https://bixin.com/platform/api/v1/user/:userid
 
 ```json
 {
-    username: "freeza",
-    vendor.BTC.hold: "10",
-    vendor.CNY.hold: "0E-30",
-    vendor.CNY.cash: "0E-30",
-    fullname: "freeza91",
-    id: 1,
-    vendor.BTC.cash: "10"
+    "username": "freeza",
+    "vendor.BTC.hold": "10",
+    "vendor.CNY.hold": "0E-30",
+    "vendor.CNY.cash": "0E-30",
+    "fullname": "freeza91",
+    "id": 1,
+    "vendor.BTC.cash": "10"
 }
 ```
 
@@ -172,14 +172,14 @@ GET https://bixin.com/platform/api/v1/user/session/:sid
 
 ```
 {
-	'id': user.id,
-	'username': user.username,
-	'fullname': user.fullname,
+	'id': 1,
+	'username': 'freeza91,
+	'fullname':  'freeza',
 	    
-	'vendor.BTC.cash': '',
-	'vendor.BTC.hold': '',
-	'vendor.CNY.cash': '',
-	'vendor.CNY.hold': ''
+	'vendor.BTC.cash': '10',
+	'vendor.BTC.hold': '10',
+	'vendor.CNY.cash': '10',
+	'vendor.CNY.hold': '10'
 }
 ```
 
