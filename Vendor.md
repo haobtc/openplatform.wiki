@@ -169,6 +169,14 @@ GET https://bixin.com/platform/api/v1/user/:userid?access_token=fbb5cdcea2d2455b
 GET https://bixin.com/platform/api/v1/address/list?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
 ```
 
+参数：
+
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| access_token | API Token|
+| offset | default 0 | 
+| limit | default 100 |
+
 返回
 
 ```
