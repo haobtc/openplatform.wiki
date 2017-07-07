@@ -33,16 +33,9 @@ print(response.text)
 
 # API 
 
-### 广播文本
-https://app.bixin.com/api/v2/bot.broadcastText
-### 广播图片
-https://app.bixin.com/api/v2/bot.broadcastImage
-### 广播文章
-https://app.bixin.com/api/v2/bot.broadcastArticle
-
 ## 文本消息
-https://app.bixin.com/api/v2/bot.postText
-* method: POST form
+POST https://app.bixin.com/api/v2/bot.postText
+* Content-Type: application/x-www-form-urlencoded
 * Params:
 	* target_id: #发送对象的id
 	* text: 发送文本
@@ -102,8 +95,77 @@ curl -X POST \
 }
 ```
 ### 图片消息
-POST https://app.bixin.com/api/v2/bot.postImage
 
+POST https://app.bixin.com/api/v2/bot.postImage
+* Content-Type: multipart/form-data
+* Params:
+	* target_id: #发送对象的id
+	* request_id:   请求消息id 用uuid生成
+	* conv_type: 会话类型, 可选[private,group]
+	* file: image文件
+
+
+请求示例:
+```
+curl -X POST \
+  http://localhost:9999/api/v2/bot.postImage \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
+  -F request_id=a1273e67b760a44259dc0ee29087ade722 \
+  -F target_id=a573e67b760a44259dc0ee29087ade72 \
+  -F conv_type=private \
+  -F file=@/Users/me/Downloads/1937317kkln8miadivzaue.jpg
+```
+返回:
+```
+{
+	"ok": true,
+	"data": {
+		"content_type": "image",
+		"conv_type": "bot",
+		"sender": {
+			"nickname": "Ghost bot",
+			"avatar_url": "http://192.168.1.103/res/vendor_fin_dollar2.png",
+			"conv_type": "bot",
+			"name": "bx_bot_ghost",
+			"id": "f2c5609ae91c4a2ab20c4b196aac9b4a",
+			"btc_address": "1Har9AL8QyRuQ5DiLfm6kFndscbVR6ctHG",
+			"gender": "",
+			"menu": [{
+				"icon_url": "http://192.168.1.103/res/faq.png",
+				"desc": "Test",
+				"action": "bixin://postevent?event=index_view&text=Test&target_id=f2c5609ae91c4a2ab20c4b196aac9b4a&conv_type=bot"
+			}],
+			"desc": "Bixin Official Service"
+		},
+		"id": 10560,
+		"request_id": "a1273e67b760a44259dc0ee29087ade722",
+		"content": {
+			"image_url": "http://192.168.1.103/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
+			"image_height": 768,
+			"thumb_height": 112,
+			"thumb_url": "http://192.168.1.103/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
+			"thumb_width": 200,
+			"image_width": 1366
+		},
+		"prev_id": 10558,
+		"receiver": {
+			"nickname": "Echo",
+			"avatar_url": "http://192.168.1.103/upload/2017/07/07/1adf8b1675e84435aa5e3c6a2202a825.png",
+			"conv_type": "private",
+			"name": "echo",
+			"id": "a573e67b760a44259dc0ee29087ade72",
+			"btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94",
+			"gender": "male",
+			"menu": [],
+			"desc": ""
+		},
+		"brief": "Image",
+		"created_at": "2017-07-07T08:18:45.487664",
+		"is_mute": false
+	}
+}
+```
 
 ### select 消息
 POST https://app.bixin.com/api/v2/bot.postSelect
@@ -125,7 +187,6 @@ Host: localhost:9999
 Content-Type: application/x-www-form-urlencoded
 Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1
 Content-Type: application/json
-Cache-Control: no-cache
 
 {
 	"request_id": "a573a17a0asess251dc0ee29087adea23",
@@ -284,4 +345,61 @@ curl -X POST \
         "conv_type": "bot"
     }
 }
+```
+
+### 广播文本
+
+POST https://app.bixin.com/api/v2/bot.broadcastText
+* Content-Type: application/x-www-form-urlencoded
+* Params:
+	* text: 发送文本
+```
+curl -X POST \
+  http://localhost:9999/api/v2/bot.broadcastText \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: application/x-www-form-urlencoded' \
+  -H 'user-agent: Bot/bx_bot_ghost' \
+  -d text=text%20broadcast
+返回:
+{"ok": true}
+```
+
+### 广播图片
+POST https://app.bixin.com/api/v2/bot.broadcastImage
+
+* Content-Type: multipart/form-data
+* Params:
+	* file: image文件
+
+```
+curl -X POST \
+  http://localhost:9999/api/v2/bot.broadcastImage \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
+  -H 'user-agent: Bot/bx_bot_ghost' \
+  -F file=@/Users/michael/Downloads/1937317kkln8miadivzaue.jpg
+返回:
+{"ok": true}
+```
+
+### 广播文章
+POST https://app.bixin.com/api/v2/bot.broadcastArticle
+
+* Content-Type: application/x-www-form-urlencoded
+* Params:
+	* title: artilce 消息标题
+	* text: 发送文本
+	* desc:  artilce 消息标描述
+	* image_url: 背景图片url 如: https://bixin.com/static/images/logo_scroll@2x.21af7c9605c2.png
+	* action: 跳转连接或者 event 如: https://bixin.com
+
+```
+curl -X POST \
+  http://localhost:9999/api/v2/bot.broadcastArticle \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: application/x-www-form-urlencoded' \
+  -H 'user-agent: Bot/bx_bot_ghost' \
+  -d 'text=text&title=title%E6%A0%87%E9%A2%98&desc=desc%E6%8F%8F%E8%BF%B0&image_url=https%3A%2F%2Fbixin.com%2Fstatic%2Fimages%2Flogo_scroll%402x.21af7c9605c2.png&action=https%3A%2F%2Fbixin.com'
+返回:
+{"ok": true}
 ```
