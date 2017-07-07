@@ -1,4 +1,5 @@
-# 认证
+# bot认证
+使用Basic Authorization
 
 # API 
 ## 广播消息
