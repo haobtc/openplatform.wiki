@@ -10,7 +10,7 @@
 import base64
 import requests
 
-url = "https://app.bixin.com/api/v2/bot.postText"
+url = "https://openapi.bixin.com.com/api/v2/bot.postText"
 
 data = {
         'target_id': 'a573e67b760a44259dc0ee29087ade72',
@@ -34,7 +34,7 @@ print(response.text)
 # API 
 
 ## 文本消息
-POST https://app.bixin.com/api/v2/bot.postText
+POST https://openapi.bixin.com.com/api/v2/bot.postText
 * Content-Type: application/x-www-form-urlencoded
 * Params:
 	* target_id: #发送对象的id
@@ -43,7 +43,7 @@ POST https://app.bixin.com/api/v2/bot.postText
 
 ```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.postText \
+  https://openapi.bixin.com.com/api/v2/bot.postText \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -d 'target_id=a573e67b760a44259dc0ee29087ade72&text=text&request_id=a573e676casa44259dc0ee29087adea23'
@@ -60,11 +60,11 @@ curl -X POST \
         "sender": {
             "name": "bx_bot_ghost",
             "nickname": "Ghost bot",
-            "avatar_url": "https://app.bixin.com/res/vendor_fin_dollar2.png",
+            "avatar_url": "https://openapi.bixin.com.com/res/vendor_fin_dollar2.png",
             "gender": "",
             "menu": [
                 {
-                    "icon_url": "https://app.bixin.com/res/faq.png",
+                    "icon_url": "https://openapi.bixin.com.com/res/faq.png",
                     "desc": "Test",
                     "action": "bixin://postevent?event=index_view&text=Test&target_id=f2c5609ae91c4a2ab20c4b196aac9b4a&conv_type=bot"
                 }
@@ -80,7 +80,7 @@ curl -X POST \
         "receiver": {
             "name": "echo",
             "nickname": "12555",
-            "avatar_url": "https://app.bixin.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
+            "avatar_url": "https://openapi.bixin.com.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
             "gender": "male",
             "menu": [],
             "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94",
@@ -96,7 +96,7 @@ curl -X POST \
 ```
 ### 图片消息
 
-POST https://app.bixin.com/api/v2/bot.postImage
+POST https://openapi.bixin.com.com/api/v2/bot.postImage
 * Content-Type: multipart/form-data
 * Params:
 	* target_id: #发送对象的id
@@ -108,7 +108,7 @@ POST https://app.bixin.com/api/v2/bot.postImage
 请求示例:
 ```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.postImage \
+  https://openapi.bixin.com.com/api/v2/bot.postImage \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -F request_id=a1273e67b760a44259dc0ee29087ade722 \
@@ -125,14 +125,14 @@ curl -X POST \
 		"conv_type": "bot",
 		"sender": {
 			"nickname": "Ghost bot",
-			"avatar_url": "https://app.bixin.com/res/vendor_fin_dollar2.png",
+			"avatar_url": "https://openapi.bixin.com.com/res/vendor_fin_dollar2.png",
 			"conv_type": "bot",
 			"name": "bx_bot_ghost",
 			"id": "f2c5609ae91c4a2ab20c4b196aac9b4a",
 			"btc_address": "1Har9AL8QyRuQ5DiLfm6kFndscbVR6ctHG",
 			"gender": "",
 			"menu": [{
-				"icon_url": "https://app.bixin.com/res/faq.png",
+				"icon_url": "https://openapi.bixin.com.com/res/faq.png",
 				"desc": "Test",
 				"action": "bixin://postevent?event=index_view&text=Test&target_id=f2c5609ae91c4a2ab20c4b196aac9b4a&conv_type=bot"
 			}],
@@ -141,17 +141,17 @@ curl -X POST \
 		"id": 10560,
 		"request_id": "a1273e67b760a44259dc0ee29087ade722",
 		"content": {
-			"image_url": "https://app.bixin.com/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
+			"image_url": "https://openapi.bixin.com.com/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
 			"image_height": 768,
 			"thumb_height": 112,
-			"thumb_url": "https://app.bixin.com/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
+			"thumb_url": "https://openapi.bixin.com.com/upload/2017/07/07/a75955a4165e4b5990ea9559ce794f94.png",
 			"thumb_width": 200,
 			"image_width": 1366
 		},
 		"prev_id": 10558,
 		"receiver": {
 			"nickname": "Echo",
-			"avatar_url": "https://app.bixin.com/upload/2017/07/07/1adf8b1675e84435aa5e3c6a2202a825.png",
+			"avatar_url": "https://openapi.bixin.com.com/upload/2017/07/07/1adf8b1675e84435aa5e3c6a2202a825.png",
 			"conv_type": "private",
 			"name": "echo",
 			"id": "a573e67b760a44259dc0ee29087ade72",
@@ -168,7 +168,7 @@ curl -X POST \
 ```
 
 ### select 消息
-POST https://app.bixin.com/api/v2/bot.postSelect
+POST https://openapi.bixin.com.com/api/v2/bot.postSelect
 * Content-Type: application/json
 * Params:
 	* target_id: #发送对象的id
@@ -240,11 +240,11 @@ Content-Type: application/json
         "sender": {
             "name": "bx_bot_ghost",
             "nickname": "Ghost bot",
-            "avatar_url": "https://app.bixin.com/res/vendor_fin_dollar2.png",
+            "avatar_url": "https://openapi.bixin.com.com/res/vendor_fin_dollar2.png",
             "gender": "",
             "menu": [
                 {
-                    "icon_url": "https://app.bixin.com/res/faq.png",
+                    "icon_url": "https://openapi.bixin.com.com/res/faq.png",
                     "desc": "Test",
                     "action": "bixin://postevent?event=index_view&text=Test&target_id=f2c5609ae91c4a2ab20c4b196aac9b4a&conv_type=bot"
                 }
@@ -260,7 +260,7 @@ Content-Type: application/json
         "receiver": {
             "name": "echo",
             "nickname": "12555",
-            "avatar_url": "https://app.bixin.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
+            "avatar_url": "https://openapi.bixin.com.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
             "gender": "male",
             "menu": [],
             "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94",
@@ -276,7 +276,7 @@ Content-Type: application/json
 ```
 ### 文章消息
 
-POST https://app.bixin.com/api/v2/bot.postArticle
+POST https://openapi.bixin.com.com/api/v2/bot.postArticle
 
 * Content-Type: application/x-www-form-urlencoded
 * Params:
@@ -288,9 +288,10 @@ POST https://app.bixin.com/api/v2/bot.postArticle
 	* desc:  artilce 消息标描述
 	* image_url: 背景图片url 如: https://bixin.com/static/images/logo_scroll@2x.21af7c9605c2.png
 	* action: 跳转连接或者 event 如: https://bixin.com
-```
+
+```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.postArticle \
+  https://openapi.bixin.com.com/api/v2/bot.postArticle \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -312,11 +313,11 @@ curl -X POST \
         "sender": {
             "name": "bx_bot_ghost",
             "nickname": "Ghost bot",
-            "avatar_url": "https://app.bixin.com/res/vendor_fin_dollar2.png",
+            "avatar_url": "https://openapi.bixin.com.com/res/vendor_fin_dollar2.png",
             "gender": "",
             "menu": [
                 {
-                    "icon_url": "https://app.bixin.com/res/faq.png",
+                    "icon_url": "https://openapi.bixin.com.com/res/faq.png",
                     "desc": "Test",
                     "action": "bixin://postevent?event=index_view&text=Test&target_id=f2c5609ae91c4a2ab20c4b196aac9b4a&conv_type=bot"
                 }
@@ -332,7 +333,7 @@ curl -X POST \
         "receiver": {
             "name": "echo",
             "nickname": "12555",
-            "avatar_url": "https://app.bixin.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
+            "avatar_url": "https://openapi.bixin.com.com/upload/2017/05/11/6146c20c214745f3b29b73216fe47fd1.png",
             "gender": "male",
             "menu": [],
             "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94",
@@ -349,13 +350,14 @@ curl -X POST \
 
 ### 广播文本
 
-POST https://app.bixin.com/api/v2/bot.broadcastText
+POST https://openapi.bixin.com.com/api/v2/bot.broadcastText
 * Content-Type: application/x-www-form-urlencoded
 * Params:
 	* text: 发送文本
-```
+
+```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.broadcastText \
+  https://openapi.bixin.com.com/api/v2/bot.broadcastText \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -365,15 +367,15 @@ curl -X POST \
 ```
 
 ### 广播图片
-POST https://app.bixin.com/api/v2/bot.broadcastImage
+POST https://openapi.bixin.com.com/api/v2/bot.broadcastImage
 
 * Content-Type: multipart/form-data
 * Params:
 	* file: image文件
 
-```
+```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.broadcastImage \
+  https://openapi.bixin.com.com/api/v2/bot.broadcastImage \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -383,7 +385,7 @@ curl -X POST \
 ```
 
 ### 广播文章
-POST https://app.bixin.com/api/v2/bot.broadcastArticle
+POST https://openapi.bixin.com.com/api/v2/bot.broadcastArticle
 
 * Content-Type: application/x-www-form-urlencoded
 * Params:
@@ -393,9 +395,9 @@ POST https://app.bixin.com/api/v2/bot.broadcastArticle
 	* image_url: 背景图片url 如: https://bixin.com/static/images/logo_scroll@2x.21af7c9605c2.png
 	* action: 跳转连接或者 event 如: https://bixin.com
 
-```
+```shell
 curl -X POST \
-  https://app.bixin.com/api/v2/bot.broadcastArticle \
+  https://openapi.bixin.com.com/api/v2/bot.broadcastArticle \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -403,3 +405,4 @@ curl -X POST \
 返回:
 {"ok": true}
 ```
+
