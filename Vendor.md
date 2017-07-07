@@ -87,7 +87,7 @@ GET https://bixin.com/platform/token/?vendor=hello&secret=61b44b14726c431a98324b
 #### 更新用户的显示余额
 
 ``` 
-POST https://bixin.com/platform/api/v1/user/:userid/fund
+POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
 ```
 
 参数：
@@ -112,7 +112,7 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 #### 获得绑定Vendor的用户列表
 
 ```
- GET https://bixin.com/platform/api/v1/user/list 
+ GET https://bixin.com/platform/api/v1/user/list?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
 ```
 参数：
 
@@ -145,7 +145,8 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 #### 获得用户信息
 
 ```
-GET https://bixin.com/platform/api/v1/user/:userid 
+GET https://bixin.com/platform/api/v1/user/:userid?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+
 ```
 
 返回： 
@@ -161,6 +162,26 @@ GET https://bixin.com/platform/api/v1/user/:userid
     "vendor.BTC.cash": "10"
 }
 ```
+
+#### 获取用户地址
+
+```
+GET https://bixin.com/platform/api/v1/address/list?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+```
+
+返回
+
+```
+{
+    "has_more": false,
+    "items": [
+        "1Mxk2PtNkCY8GspiSRnhmEzDqJw1mDo6M1",
+        "1Mxk2PtNkCY8GspiSRnhmEzDqJw1mso6Ms"
+    ],
+    "offset": 0
+}
+```
+
 
 #### 通过platformapi-sid获得用户信息
 
@@ -182,6 +203,8 @@ GET https://bixin.com/platform/api/v1/user/session/:sid
 	'vendor.CNY.hold': '10'
 }
 ```
+
+
 
 ### 转账(Transfer)
 
