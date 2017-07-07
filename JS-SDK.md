@@ -11,7 +11,7 @@
 bixin.config({
   debug: true,
   vendorName: 'my_first_bixin_app', //vendor的名字，全网唯一
-  timestamp: '1499394832', //生成签名的时间戳
+  timestamp: 1499394832, //生成签名的时间戳
   nonce: 'CgQLBgEA', //生成签名的随机串
   signature: 'da39a3ee5e6b4b0d3255bfef95601890afd80709', //签名，方法参见下条
   url: 'https://my.app.com/callback', //vendor的callback地址
@@ -59,7 +59,7 @@ def create_signature(**kw):
 
 signature = create_signature(
     nonce='CgQLBgEA',
-    timestamp='1499394832',
+    timestamp=1499394832,
     jssdk_ticket='c1b9a4461e1c7574e4bd6c2e0d343c81d7e142b5',
     url='https://my.app.com/callback'
 )
