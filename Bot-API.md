@@ -184,7 +184,6 @@ POST https://openapi.bixin.com.com/api/v2/bot.postSelect
 ```
 POST /api/v2/bot.postSelect HTTP/1.1
 Host: localhost:9999
-Content-Type: application/x-www-form-urlencoded
 Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1
 Content-Type: application/json
 
