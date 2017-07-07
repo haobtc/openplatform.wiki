@@ -70,15 +70,15 @@ access_token 可以通过请求 `https://bixin.com/platform/token` 获得，需�
 获取Token 
 
 ``` 
-GET https://bixin.com/platform/api/v1/token?vendor_name=your-vendor-name&secret=your-vendor-secret
+GET https://bixin.com/platform/token/?vendor=hello&secret=61b44b14726c431a98324bd106839ea1
 ```
 
 返回: 
 
 ```
 {
-	'access_token': 'token-string', 
-	'expire_in': 86400*3
+    access_token: "fbb5cdcea2d2455b92b29cb2c3a05aa2",
+    expire_in: 259200
 }
 ``` 
 
@@ -103,9 +103,9 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 
 ```
 {
-	'currency': 'your-currency',
-	'cash': 'your-updated-cash',
-	'hold': 'your-updated-hold'
+    "currency": "BTC",
+    "hold": "10",
+    "cash": "10"
 }
 ```
 
@@ -126,9 +126,19 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund
 
 ```
 {
-	'offset': 'your-offset',
-	'has_more': True,
-	'items': [ .... ]
+    "has_more": false,
+    "items": [
+        {
+            "username": "freeza",
+            "vendor.BTC.hold": "10",
+            "vendor.CNY.hold": "0",
+            "vendor.CNY.cash": "0",
+            "fullname": "freeza91",
+            "id": 1,
+            "vendor.BTC.cash": "10"
+        },
+    ],
+    "offset": 0
 }
 ```
 
@@ -142,14 +152,13 @@ GET https://bixin.com/platform/api/v1/user/:userid
 
 ```json
 {
-	"id": user.id,
-	"username": "user.username",
-	"fullname": "user.fullname",
-	    
-	"vendor.BTC.cash": "",
-	"vendor.BTC.hold": "",
-	"vendor.CNY.cash": "",
-	"vendor.CNY.hold": ""
+    username: "freeza",
+    vendor.BTC.hold: "10",
+    vendor.CNY.hold: "0E-30",
+    vendor.CNY.cash: "0E-30",
+    fullname: "freeza91",
+    id: 1,
+    vendor.BTC.cash: "10"
 }
 ```
 
