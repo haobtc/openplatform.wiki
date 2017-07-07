@@ -12,3 +12,4 @@
 
 6. [oauth2](https://github.com/haobtc/openplatform/wiki/Oauth2)
 
+7. [OpenAPI](https://github.com/haobtc/openplatform/wiki/Open-API)
