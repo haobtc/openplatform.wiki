@@ -6,7 +6,7 @@
 
 示例代码:
 
-```
+```python
 import base64
 import requests
 
@@ -41,14 +41,14 @@ POST https://app.bixin.com/api/v2/bot.postText
 	* text: 发送文本
 	* request_id:   请求消息id 用uuid生成
 
-```
+```shell
 curl -X POST \
   https://app.bixin.com/api/v2/bot.postText \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -d 'target_id=a573e67b760a44259dc0ee29087ade72&text=text&request_id=a573e676casa44259dc0ee29087adea23'
 ```
-```
+```json
 {
     "ok": true,
     "data": {
@@ -106,7 +106,7 @@ POST https://app.bixin.com/api/v2/bot.postImage
 
 
 请求示例:
-```
+```shell
 curl -X POST \
   https://app.bixin.com/api/v2/bot.postImage \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
