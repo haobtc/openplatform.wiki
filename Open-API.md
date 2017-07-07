@@ -11,7 +11,7 @@ url = "http://localhost:9999/api/v2/bot.postText"
 data = {
         'target_id': 'a573e67b760a44259dc0ee29087ade72',
         'text': 'text',
-        'request_id': 'a573e676casa44259dc0ee29087ade013'
+        'request_id': 'a573e676casa44259dc0ee29081ade013'
         }
 bot_name = 'bx_bot_ghost'
 bot_access_web_token = '2a734ce13dcb4bb092e35d0ebccb6245'
@@ -19,7 +19,8 @@ b = '{}:{}'.format(bot_name, bot_access_web_token)
 a = base64.encodestring(b.encode('utf-8')).strip()
 
 headers = {}
-headers['authorization'] = 'Basic {}'.format(a)
+headers['Authorization'] = 'Basic {}'.format(a)
+headers['User-Agent'] = 'Bot/{}'.format(bot_name)
 
 response = requests.request("POST", url, data=data, headers=headers)
 print(response.text)
