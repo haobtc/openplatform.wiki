@@ -183,7 +183,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.postSelect
 请求http示例:
 ```
 POST /api/v2/bot.postSelect HTTP/1.1
-Host: localhost:9999
+Host: openapi.bixin.com
 Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1
 Content-Type: application/json
 
