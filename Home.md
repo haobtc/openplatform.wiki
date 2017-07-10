@@ -6,7 +6,7 @@
 
 ![扫描二维码](https://github.com/haobtc/openplatform/blob/master/group_qrcode.png)
 
-到[这里](https://im.bixin.com) 下载币信app
+到[这里](https://im.bixin.com) 安装币信app
 
 
 
