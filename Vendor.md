@@ -257,7 +257,7 @@ POST https://bixin.com/platform/api/v1/withdraw/create
 #### 获得Vendor全部转账列表
 
 ```
-GET https://bixin.com/platform/api/v1/transfer/list?params1=params1&.....
+GET https://bixin.com/platform/api/v1/transfer/list?access_token=30e57a621fa2474c914ac7ca6c85cc18
 ```
 
 查询参数:
@@ -276,9 +276,23 @@ GET https://bixin.com/platform/api/v1/transfer/list?params1=params1&.....
 
 ```
 {
-	'offset': 0,
-	'has_more': True,
-	'items': [ ..... ]
+    has_more: false,
+    items: [
+        {
+            status: "SUCCESS",
+            vendor: "hello",
+            args: { },
+            currency: "BTC",
+            user.id: 1,
+            id: 13,
+            category: "",
+            client_uuid: "12e57a621fa2474c914ac7ca6c85cc18",
+            note: "",
+            amount: "-1",
+            reply_transfer_id: 0
+        }
+    ],
+    offset: 0
 }
 ```
 
@@ -286,24 +300,24 @@ GET https://bixin.com/platform/api/v1/transfer/list?params1=params1&.....
 #### 获得某个转账信息
 
 ```
-GET https://bixin.com/platform/api/v1/transfer/:transferid
+GET https://bixin.com/platform/api/v1/transfer/:transferid?access_token=30e57a621fa2474c914ac7ca6c85cc18
 ```
 
 返回： 
 
 ```
 {
-    'id': '',
-    'vendor': 'vendor-name',
-    'currency': 'your-currency',
-    'user.id': '',
-    'amount': '',
-    'note': '',
-    'category': '',
-    'client_uuid': 'client_uuid',
-    'args': '',
-    'status': '',
-    'reply_transfer_id': ''
+    status: "SUCCESS",
+    vendor: "hello",
+    args: { },
+    currency: "BTC",
+    user.id: 1,
+    id: 13,
+    category: "",
+    client_uuid: "12e57a621fa2474c914ac7ca6c85cc18",
+    note: "",
+    amount: "-1",
+    reply_transfer_id: 0
 }
 ```
 
@@ -320,8 +334,7 @@ POST https://bixin.com/platform/api/v1/payment/create
 | --------- | ----------------- |
 | access_token | API Token |
 | currency | 必填， 数值是： 'BTC' | 
-| user | 必填。 数字 | 
-| vendor | 选填。 vendro name or id  | 
+| user | 必填。 数字 |  
 | amount | 必填 | 
 | client_uuid | 必填 |  
 | ttl | 选填。在10-3600之间， default is 1800 |  
