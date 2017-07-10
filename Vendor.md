@@ -70,14 +70,14 @@ access_token 可以通过请求 `https://bixin.com/platform/token` 获得，需�
 获取Token 
 
 ``` 
-GET https://bixin.com/platform/token/?vendor=hello&secret=61b44b14726c431a98324bd106839ea1
+GET https://bixin.com/platform/token/?vendor=hello&secret=09cbdbb7be8a46dc8949c9818c5e9d6c
 ```
 
 返回: 
 
 ```
 {
-    access_token: "fbb5cdcea2d2455b92b29cb2c3a05aa2",
+    access_token: "30e57a621fa2474c914ac7ca6c85cc18",
     expire_in: 259200
 }
 ``` 
@@ -87,7 +87,7 @@ GET https://bixin.com/platform/token/?vendor=hello&secret=61b44b14726c431a98324b
 #### 更新用户的显示余额
 
 ``` 
-POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=30e57a621fa2474c914ac7ca6c85cc18
 ```
 
 参数：
@@ -112,7 +112,7 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=fbb5cdcea2
 #### 获得绑定Vendor的用户列表
 
 ```
- GET https://bixin.com/platform/api/v1/user/list?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+ GET https://bixin.com/platform/api/v1/user/list?access_token=30e57a621fa2474c914ac7ca6c85cc18
 ```
 参数：
 
@@ -145,7 +145,7 @@ POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=fbb5cdcea2
 #### 获得用户信息
 
 ```
-GET https://bixin.com/platform/api/v1/user/:userid?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+GET https://bixin.com/platform/api/v1/user/:userid?access_token=30e57a621fa2474c914ac7ca6c85cc18
 
 ```
 
@@ -155,8 +155,8 @@ GET https://bixin.com/platform/api/v1/user/:userid?access_token=fbb5cdcea2d2455b
 {
     "username": "freeza",
     "vendor.BTC.hold": "10",
-    "vendor.CNY.hold": "0E-30",
-    "vendor.CNY.cash": "0E-30",
+    "vendor.CNY.hold": "0",
+    "vendor.CNY.cash": "0",
     "fullname": "freeza91",
     "id": 1,
     "vendor.BTC.cash": "10"
@@ -166,7 +166,7 @@ GET https://bixin.com/platform/api/v1/user/:userid?access_token=fbb5cdcea2d2455b
 #### 获取用户地址
 
 ```
-GET https://bixin.com/platform/api/v1/address/list?access_token=fbb5cdcea2d2455b92b29cb2c3a05aa2
+GET https://bixin.com/platform/api/v1/address/list?access_token=30e57a621fa2474c914ac7ca6c85cc18
 ```
 
 参数：
@@ -194,21 +194,21 @@ GET https://bixin.com/platform/api/v1/address/list?access_token=fbb5cdcea2d2455b
 #### 通过platformapi-sid获得用户信息
 
 ```
-GET https://bixin.com/platform/api/v1/user/session/:sid 
+GET https://bixin.com/platform/api/v1/user/session/:sid?access_token=30e57a621fa2474c914ac7ca6c85cc18 
 ```
 
 返回： 
 
 ```
 {
-	'id': 1,
-	'username': 'freeza91,
-	'fullname':  'freeza',
-	    
-	'vendor.BTC.cash': '10',
-	'vendor.BTC.hold': '10',
-	'vendor.CNY.cash': '10',
-	'vendor.CNY.hold': '10'
+   "username": "freeza",
+   "vendor.BTC.hold": "0",
+   "vendor.CNY.hold": "0",
+   "target_id": "ef8a77414d904faaaf3355ce91775636",
+   "vendor.CNY.cash": "0",
+   "fullname": "freeza91",
+   "id": 1,
+   "vendor.BTC.cash": "0"
 }
 ```
 
@@ -240,18 +240,17 @@ POST https://bixin.com/platform/api/v1/withdraw/create
 
 ```
 {
-
-    'id': '',
-    'vendor': 'vendor-name',
-    'currency': 'your-currency',
-    'user.id': '',
-    'amount': '',
-    'note': '',
-    'category': '',
-    'client_uuid': 'client_uuid',
-    'args': '',
-    'status': '',
-    'reply_transfer_id': ''
+    "status": "SUCCESS",
+    "vendor": "hello",
+    "args": {},
+    "currency": "BTC",
+    "user.id": 1,
+    "id": 13,
+    "category": "",
+    "client_uuid": "40e57a621fa2474c914ac7ca6c85cc18",
+    "note": "",
+    "amount": "-1",
+    "reply_transfer_id": 0
 }
 ```
 
