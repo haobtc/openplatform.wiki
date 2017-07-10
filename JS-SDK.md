@@ -95,7 +95,7 @@ bixin.openPay({
   note: 'pay to friend'，
   success: function(res) {
   },
-  error: function(res) {
+  error: function(err) {
      // 各种错误，包括用户取消支付
      // TODO: 错误信息
   }
