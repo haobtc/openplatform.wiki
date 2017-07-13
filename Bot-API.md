@@ -405,3 +405,23 @@ curl -X POST \
 {"ok": true}
 ```
 
+### 广播置顶消息
+POST https://openapi.bixin.com.com/api/v2/bot.broadcastSticky
+
+* Content-Type: application/x-www-form-urlencoded
+* Params:
+	* text: 文本
+	* action_text: action文本
+	* action: 跳转连接或者 event 如: https://bixin.com
+    * closable: 是否关闭 取值为0(False),1(True)
+
+```shell
+curl -X POST \
+  https://openapi.bixin.com.com/api/v2/bot.broadcastSticky \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: application/x-www-form-urlencoded' \
+  -d 'text=text&action=bixin%3A%2F%2Fwebview%2Furl%3Dwww.baidu.com&action_text=View&closable=1'
+返回:
+{"ok": true}
+```
+
