@@ -10,7 +10,7 @@
 import base64
 import requests
 
-url = "https://openapi.bixin.com.com/api/v2/bot.postText"
+url = "https://openapi.bixin.com/api/v2/bot.postText"
 
 data = {
         'target_id': 'a573e67b760a44259dc0ee29087ade72',
@@ -34,7 +34,7 @@ print(response.text)
 # API 
 
 ## 文本消息
-POST https://openapi.bixin.com.com/api/v2/bot.postText
+POST https://openapi.bixin.com/api/v2/bot.postText
 * Content-Type: application/x-www-form-urlencoded
 * Params:
 	* target_id: #发送对象的id
@@ -43,7 +43,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.postText
 
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.postText \
+  https://openapi.bixin.com/api/v2/bot.postText \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -d 'target_id=a573e67b760a44259dc0ee29087ade72&text=text&request_id=a573e676casa44259dc0ee29087adea23'
@@ -96,7 +96,7 @@ curl -X POST \
 ```
 ### 图片消息
 
-POST https://openapi.bixin.com.com/api/v2/bot.postImage
+POST https://openapi.bixin.com/api/v2/bot.postImage
 * Content-Type: multipart/form-data
 * Params:
 	* target_id: #发送对象的id
@@ -108,7 +108,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.postImage
 请求示例:
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.postImage \
+  https://openapi.bixin.com/api/v2/bot.postImage \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -F request_id=a1273e67b760a44259dc0ee29087ade722 \
@@ -349,14 +349,14 @@ curl -X POST \
 
 ### 广播文本
 
-POST https://openapi.bixin.com.com/api/v2/bot.broadcastText
+POST https://openapi.bixin.com/api/v2/bot.broadcastText
 * Content-Type: application/x-www-form-urlencoded
 * Params:
 	* text: 发送文本
 
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.broadcastText \
+  https://openapi.bixin.com/api/v2/bot.broadcastText \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -366,7 +366,7 @@ curl -X POST \
 ```
 
 ### 广播图片
-POST https://openapi.bixin.com.com/api/v2/bot.broadcastImage
+POST https://openapi.bixin.com/api/v2/bot.broadcastImage
 
 * Content-Type: multipart/form-data
 * Params:
@@ -374,7 +374,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.broadcastImage
 
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.broadcastImage \
+  https://openapi.bixin.com/api/v2/bot.broadcastImage \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -396,7 +396,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.broadcastArticle
 
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.broadcastArticle \
+  https://openapi.bixin.com/api/v2/bot.broadcastArticle \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -H 'user-agent: Bot/bx_bot_ghost' \
@@ -406,7 +406,7 @@ curl -X POST \
 ```
 
 ### 广播置顶消息
-POST https://openapi.bixin.com.com/api/v2/bot.broadcastSticky
+POST https://openapi.bixin.com/api/v2/bot.broadcastSticky
 
 * Content-Type: application/x-www-form-urlencoded
 * Params:
@@ -417,7 +417,7 @@ POST https://openapi.bixin.com.com/api/v2/bot.broadcastSticky
 
 ```shell
 curl -X POST \
-  https://openapi.bixin.com.com/api/v2/bot.broadcastSticky \
+  https://openapi.bixin.com/api/v2/bot.broadcastSticky \
   -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
   -H 'content-type: application/x-www-form-urlencoded' \
   -d 'text=text&action=bixin%3A%2F%2Fwebview%2Furl%3Dwww.baidu.com&action_text=View&closable=1'
