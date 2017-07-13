@@ -10,7 +10,7 @@
 
 相关流程如下： 
 
- * WebView会直接打开 ```http://your-define-website.com```
+ * WebView会直接打开 ```http://your.website.com```
 
 ### 携带用户信息
 APP在打开Bot提供的URL时，会先将用户的信息加密加入到URL中，webview打开此URL，Vendor获得bot-token并解密获得用户信息，劫持方不掌握密钥无法获得用户信息。
