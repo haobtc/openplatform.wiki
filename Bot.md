@@ -1,3 +1,5 @@
+机器人API请参照[[ Bot-API ]]
+
 所有的bot消息中间均采用了AES加密，加密的秘钥可以在之前创建的Vendor中找到。 
 
 ##1. 打开Webview
