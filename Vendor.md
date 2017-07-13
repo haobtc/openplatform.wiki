@@ -1,5 +1,15 @@
 ### 创建Vendor
 
+在币信官网打开vendor列表[链接](https://bixin.com/openplatform/app_list/), 如果还未在币信app做实名认证，则需要去做实名认证，提示如下图：
+ 
+
+![image](https://github.com/haobtc/openplatform/blob/master/images/need_identification.png)
+
+完成实名认证后，点击创建应用，进去创建页面, 依照要求填写您的应用内容。如下图： 
+
+![image](https://github.com/haobtc/openplatform/blob/master/images/create_vendor.png)
+
+
 | 名称(name) | 描述(description) |
 | --------- | ----------------- |
 | 应用账号   | 必填. 账号唯一.| 
@@ -10,11 +20,18 @@
 | 回调网址| 选填. 当有平台相关事件发生，比如用户通过Payment付款，平台调用Vendor的callback_url通知Vendor| 
 | Bot回调网址|选填.| 
 
-创建后可以获得vendor的相关信息： 
+点击创建后便可在Vendor列表中查看。
+
+
+创建Vendor后，点击查看应用，便可以获得vendor的相关信息：如下图： 
+
+![image](https://github.com/haobtc/openplatform/blob/master/images/edit_vendor.png)
 
 * Vendor Secret: 获取和Vendor交互的access_token
 * Vendor AES Key：Vendor交互过程中的数据加密的秘钥
 * Bot Access Token：和bot交互的Token
+
+您还可以对创建的vendor进行更新和删除操作。您也可以重置右侧的所有Key。
 
 ### Vendor交互
 
