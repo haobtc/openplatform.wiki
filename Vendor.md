@@ -55,7 +55,7 @@ Vendor在平台的各种货币余额, 用户充值则增加，用户提现则减
 用户在一个Vendor中的货币余额，比如BTC 0.5, CNY 1000 这样，由Vendor自行设置, 只用来显示和统计总用户余额，不做提现凭证.
 
 ### 充值和提现
-* 充值, 用户向Vendor发送money
+* 充值, 用户向Vendor发送money, 只能通过 Payment(支付)
 * 提现, Vendor向用户发送money
 
 ### 支付(Payment)
