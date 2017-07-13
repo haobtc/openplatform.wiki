@@ -8,7 +8,7 @@
 
 4. [js-sdk](https://github.com/haobtc/openplatform/wiki/JS-SDK)
 
-5. [payment](https://github.com/haobtc/openplatform/wiki/Payment)
+5. [Payment](https://github.com/haobtc/openplatform/wiki/Payment)
 
 6. [oauth2](https://github.com/haobtc/openplatform/wiki/Oauth2)
 
