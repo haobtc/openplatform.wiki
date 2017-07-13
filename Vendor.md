@@ -1,6 +1,6 @@
 ### 创建Vendor
 
-在币信官网打开vendor列表[链接](https://bixin.com/openplatform/app_list/), 如果还未在币信app做实名认证，则需要去做实名认证，提示如下图：
+在币信官网打开vendor列表[链接https://bixin.com/openplatform/app_list/](https://bixin.com/openplatform/app_list/), 如果还未在币信app做实名认证，则需要去做实名认证，提示如下图：
  
 
 ![image](https://github.com/haobtc/openplatform/blob/master/images/need_identification.png)
@@ -94,8 +94,8 @@ GET https://bixin.com/platform/token/?vendor=hello&secret=09cbdbb7be8a46dc8949c9
 
 ```
 {
-    access_token: "30e57a621fa2474c914ac7ca6c85cc18",
-    expire_in: 259200
+    "access_token": "30e57a621fa2474c914ac7ca6c85cc18",
+    "expire_in": 259200
 }
 ``` 
 
@@ -293,20 +293,20 @@ GET https://bixin.com/platform/api/v1/transfer/list?access_token=30e57a621fa2474
 
 ```
 {
-    has_more: false,
-    items: [
+    "has_more": false,
+    "items": [
         {
-            status: "SUCCESS",
-            vendor: "hello",
-            args: { },
-            currency: "BTC",
-            user.id: 1,
-            id: 13,
-            category: "",
-            client_uuid: "12e57a621fa2474c914ac7ca6c85cc18",
-            note: "",
-            amount: "-1",
-            reply_transfer_id: 0
+            "status": "SUCCESS",
+            "vendor": "hello",
+            "args": { },
+            "currency": "BTC",
+            "user.id": 1,
+            "id": 13,
+            "category": "",
+            "client_uuid": "12e57a621fa2474c914ac7ca6c85cc18",
+            "note": "",
+            "amount": "-1",
+            "reply_transfer_id": 0
         }
     ],
     offset: 0
@@ -324,17 +324,17 @@ GET https://bixin.com/platform/api/v1/transfer/:transferid?access_token=30e57a62
 
 ```
 {
-    status: "SUCCESS",
-    vendor: "hello",
-    args: { },
-    currency: "BTC",
-    user.id: 1,
-    id: 13,
-    category: "",
-    client_uuid: "12e57a621fa2474c914ac7ca6c85cc18",
-    note: "",
-    amount: "-1",
-    reply_transfer_id: 0
+    "status": "SUCCESS",
+    "vendor": "hello",
+    "args": { },
+    "currency": "BTC",
+    "user.id": 1,
+    "id": 13,
+    "category": "",
+    "client_uuid": "12e57a621fa2474c914ac7ca6c85cc18",
+    "note": "",
+    "amount": "-1",
+    "reply_transfer_id": 0
 }
 ```
 
