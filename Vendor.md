@@ -180,7 +180,8 @@ GET https://bixin.com/platform/api/v1/user/:userid?access_token=30e57a621fa2474c
 }
 ```
 
-#### 获取用户地址
+#### 获取Vendor地址
+Vendor可以分配若干个地址，当Vendor创建时生成一个新地址，从链上向vendor打款可以直接增加Vendor的余额并通知到callback地址
 
 ```
 GET https://bixin.com/platform/api/v1/address/list?access_token=30e57a621fa2474c914ac7ca6c85cc18
