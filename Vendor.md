@@ -1,6 +1,6 @@
 ### 创建Vendor
 
-在币信官网打开创建vendor页面[https://bixin.com/openplatform](https://bixin.com/openplatform), 如果还未在币信app做实名认证，则需要去做实名认证，提示如下图：
+在币信官网打开创建vendor页面 [https://bixin.com/openplatform](https://bixin.com/openplatform), 如果还未在币信app做实名认证，则需要去做实名认证，提示如下图：
  
 
 ![image](https://github.com/haobtc/openplatform/blob/master/images/need_identification.png)
