@@ -2,7 +2,7 @@
 
 详情请参照 [[ 开放平台介绍 ]]
 
-币信openplatform刚刚开放，一定还有很多bug和不明确之处，还请体谅。 如发现bug或者遇到文档描述不清或者文档和实际响应不符，可以加入币信app群 “币信开放平台”讨论。币信开发者群号: 11139, 或者直接使用币信App扫描
+币信openplatform刚刚开放，一定还有很多bug和不明确之处，还请体谅。 如发现bug或者遇到文档描述不清或者文档和实际响应不符，可以加入币信app群 “币信开放平台”讨论。币信开发者群号: 11139, 或者直接使用币信App扫描如下二维码：
 
 ![扫描二维码](https://github.com/haobtc/openplatform/blob/master/images/group_qrcode.png)
 
