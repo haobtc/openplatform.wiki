@@ -31,7 +31,7 @@
 * Vendor AES Key：Vendor交互过程中的数据加密的秘钥
 * Bot Access Token：和bot交互的Token
 
-您还可以对创建的vendor进行更新和删除操作。您也可以重置右侧的所有Key。
+您还可以对创建的vendor进行更新操作。您也可以重置右侧的所有Key。
 
 ### Vendor交互
 
