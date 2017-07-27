@@ -21,10 +21,8 @@ APP在打开Bot提供的URL时，会先将用户的信息加密加入到URL中�
 ```python 
 
 enc = AES.encrypt(bot.aes_key, 
-                  { targetId: curr_user.targetId, 
-                    user_id: curr_user.id, 
-                    timestamp: '1122222', 
-                    nonce: 'dddd'})
+                  { user_id: curr_user.id, 
+                    timestamp: '1122222'})
 ``` 
 
 * 币信bot的Webview将会打开如下格式的链接：
