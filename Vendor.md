@@ -37,7 +37,7 @@
 
 用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程： 
 
-1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`
+1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/platform/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`
 2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息
 
 获取Vendor到Bixin共享数据串的凭证：access_token： 
