@@ -32,7 +32,7 @@ http://your-define-website.com?bot_token=<enc>
 ```
 
 
-* Bot server通过AES key解密bot_token获得登录后的userId, userTargetId
+* Bot server通过AES key解密bot_token获得登录后的user_id
 
 ##2. Bot 发送消息给用户[TODO]
 
