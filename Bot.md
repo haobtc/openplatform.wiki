@@ -20,9 +20,9 @@ APP在打开Bot提供的URL时，会先将用户的信息加密加入到URL中�
 * IM服务器加密
 ```python 
 
-enc = AES.encrypt(vendor.aes_key, 
+enc = AES.encrypt(bot.aes_key, 
                   { targetId: curr_user.targetId, 
-                    userId: curr_user.id, 
+                    user_id: curr_user.id, 
                     timestamp: '1122222', 
                     nonce: 'dddd'})
 ``` 
