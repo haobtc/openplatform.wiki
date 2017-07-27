@@ -30,11 +30,11 @@ enc = AES.encrypt(vendor.aes_key,
 * 币信bot的Webview将会打开如下格式的链接：
 
 ``` 
-http://your-define-website.com?bot-token=<enc>
+http://your-define-website.com?bot_token=<enc>
 ```
 
 
-* Bot server通过AES key解密bot-token获得登录后的userId, userTargetId
+* Bot server通过AES key解密bot_token获得登录后的userId, userTargetId
 
 ##2. Bot 发送消息给用户[TODO]
 
