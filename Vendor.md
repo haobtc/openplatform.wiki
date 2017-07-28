@@ -29,18 +29,40 @@
 
 * Vendor Secret: 获取和Vendor交互的access_token
 * Vendor AES Key：Vendor交互过程中的数据加密的秘钥
-* Bot Access Token：和bot交互的Token
+* Web Access Token：和bot交互的Token
 
 您还可以对创建的vendor进行更新操作。您也可以重置右侧的所有Key。
 
 ### Vendor交互
 
-用户同Vendor交互的过程包括网站和币信App两部分，网站交互过程： 
+用户同Vendor交互的过程包括网站和币信App两部分. 
+
+#### 网站交互过程： 
 
 1. 用户在bixin.com网站, 点击连接进入 `https://bixin.com/platform/vendor/<vendor_name>/go`, 网站将会redirect到 `vendor.site_url?platform-sessionid=xxxx`
-2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息
+2. vendor.site_url网站拿到platform-sessionid, 调用api: `https://bixin.com/platform/api/v1/user/session/<platform-sessionid>` 便可获得用户信息, 如下操作： 
 
-获取Vendor到Bixin共享数据串的凭证：access_token： 
+```
+GET https://bixin.com/platform/api/v1/user/session/cde2dde59cc64f6287661fd7e6a35f95
+
+```
+返回： 
+
+```json
+{
+    "username": "freeza",
+    "vendor.BTC.hold": "10",
+    "vendor.CNY.hold": "0",
+    "vendor.CNY.cash": "0",
+    "fullname": "freeza91",
+    "id": 1,
+    "vendor.BTC.cash": "10"
+}
+```
+
+platform-sessionid会在10分钟后过期，过期后请重复之前的过程，便可重新用户信息。
+
+#### 获取Vendor到Bixin共享数据串的凭证：access_token： 
 
 1. 使用 `https://bixin.com/platform/token?vendor=<vendor.name>&secret=<vendor.secret>` 获得access_token(带有expired时间，可重复申请).
 2. 使用上述获得的access_token 访问其他API.
@@ -101,7 +123,7 @@ GET https://bixin.com/platform/token/?vendor=hello&secret=09cbdbb7be8a46dc8949c9
 
 ### 用户
 
-#### 更新用户的显示余额
+#### 更新Vendor用户的账户余额
 
 ``` 
 POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=30e57a621fa2474c914ac7ca6c85cc18
