@@ -14,7 +14,7 @@ bixin.config({
   timestamp: 1499394832, //生成签名的时间戳
   nonce: 'CgQLBgEA', //生成签名的随机串
   signature: 'da39a3ee5e6b4b0d3255bfef95601890afd80709', //签名，方法参见下条
-  url: 'https://my.app.com/callback', //vendor的callback地址
+  callback: 'https://my.app.com/callback', //vendor的callback地址
   jsApiList: ['openPay'], // 需要调用的api名字列表，如果有不支持的API，则调用bixin.error();
 });
 </script>
