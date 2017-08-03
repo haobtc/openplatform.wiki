@@ -454,8 +454,8 @@ Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ
 		{
 			"desc": "主站",
 			"image_url": "https://bixin.com/static/images/mobile_dl.f626af696794.png",
-			"image_width": "23",
-			"image_height": "12",
+			"image_width": 230,
+			"image_height": 120,
 			"action": "https://bixin.com"
 		},
 		{
