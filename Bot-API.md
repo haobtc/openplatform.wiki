@@ -466,7 +466,7 @@ Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ
 GET https://openapi.bixin.com/api/v2/bot.getFollowers
 
 * Params:
-	无其无参数
+	无需参数
 
 返回示例:
 ```json
