@@ -33,7 +33,7 @@ Parameters
 Response 
 
 ```
- your_callback_url?code=code&state=step1-state-value&redirect_uri=your-redirect-uri
+ your_register_redirect_url?code=code&state=step1-state-value&redirect_uri=your-redirect-uri
 
 ```
 此处的code 将会在10分钟后过期，并且只能使用一次
@@ -70,13 +70,19 @@ response
 
 ### 获得用户信息
 
-* `https://bixin.com/api/v1/user/profile`  
+* `GET https://bixin.com/api/v1/user/profile?access_token=your-access-token`
 
-### 获得用户资产
+Response 
 
-* `https://bixin.com/api/v1/user/assets` 
-
-### 提现
-
-* `https://bixin.com/api/v1/wallet/send` 
-
+```
+{
+    'ok': True,
+    'user_info': {
+        'uuid': 'your-uuid',
+        'provider': 'haobtc',
+        'username': 'your-username',
+        'fullname': 'your-fullname',
+        'address': 'your-btc-address'
+    }
+}
+```
