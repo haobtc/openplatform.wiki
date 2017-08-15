@@ -488,3 +488,72 @@ GET https://openapi.bixin.com/api/v2/bot.getFollowers
     }
 }
 ```
+
+### 收款消息
+
+GET https://openapi.bixin.com/api/v2/bot.postPaymentRequest
+
+* Content-Type: application/x-www-form-urlencoded
+* Params:
+* target_id: #发送对象的id
+* request_id:   请求消息id 用uuid生成
+* conv_type: 会话类型, 可选[private,group]
+* btc_address: vendor的比特币地址
+* message: 备注内容
+* amount_btc: 收款BTC数量
+* arg0:  arg[0-9]自定义参数
+
+请求示例:
+```
+curl -X POST \
+  https://openapi.bixin.com/api/v2/bot.postPaymentRequest \
+  -H 'authorization: Basic Ym90MTIzNDU2Nzg6ZDMzOWQ5YmJjMTg0NGZlOWIzMjI2Njk3NTFlNjM0NjU=' \
+  -H 'content-type: application/x-www-form-urlencoded' \
+  -d 'target_id=a573e67b760a44259dc0ee29087ade72&request_id=acs32cs23casa44259dc0sas29081ccs232&btc_address=1248bTMWvsKyetnw9LZ9bH6XSnjCTA3YUD&message=hello%26msg&amount_btc=0.1&conv_type=private&arg1=12342342&arg9=13112999'
+```
+返回示例:
+```json
+{
+    "ok": true,
+    "data": {
+        "is_mute": false,
+        "brief": "Payment Request",
+        "content": {
+            "content_type": "payment_request",
+            "target_id": "a573e67b760a44259dc0ee29087ade72",
+            "action": "bitcoin:1248bTMWvsKyetnw9LZ9bH6XSnjCTA3YUD?amount=0.1&message=hello%26msg&arg1=12342342&arg9=13112999",
+            "conv_type": "private",
+            "desc": "100,000 Bits",
+            "comment": "Bixin Payment Request"
+        },
+        "created_at": "2017-08-14T08:40:47.984493",
+        "content_type": "payment_request",
+        "request_id": "acs32cs23casa44259dc0sas29081ccs232",
+        "id": 83093,
+        "sender": {
+            "gender": "",
+            "nickname": "bot nickname",
+            "desc": "",
+            "id": "53b0e04dfaf749c3939c3c6614fa41de",
+            "menu": [],
+            "conv_type": "bot",
+            "name": "bot12345678",
+            "avatar_url": "https://bixin.com/media/openplatform/2017/07/17/pECXyQZz7u8SuvFr.png",
+            "btc_address": "1PgwDda8KuhyZJDeypm94WbDhoz4b7GJqi"
+        },
+        "conv_type": "bot",
+        "prev_id": 83089,
+        "receiver": {
+            "gender": "male",
+            "nickname": "heid",
+            "desc": "",
+            "id": "a573e67b760a44259dc0ee29087ade72",
+            "menu": [],
+            "conv_type": "private",
+            "name": "echo",
+            "avatar_url": "https://bixin.com/upload/2017/07/14/348c0df261ff487698f797d416b4a847.png",
+            "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94"
+        }
+    }
+}
+```
