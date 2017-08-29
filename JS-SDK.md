@@ -6,7 +6,7 @@
 ### 引入js文件和配置
 
 ```html
-<script src="//bixin.com/static/js/bixin-js.1.0.0.js"></script>
+<script src="https://bixin.com/static/js/bixin-js.1.0.0.js"></script>
 <script>
 bixin.config({
   debug: true,
