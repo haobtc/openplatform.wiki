@@ -490,8 +490,7 @@ GET https://openapi.bixin.com/api/v2/bot.getFollowers
 ```
 
 ### 收款消息
-
-GET https://openapi.bixin.com/api/v2/bot.postPaymentRequest
+POST https://openapi.bixin.com/api/v2/bot.postPaymentRequest
 
 * Content-Type: application/x-www-form-urlencoded
 * Params:
@@ -556,4 +555,244 @@ curl -X POST \
         }
     }
 }
+```
+
+### form消息
+
+POST https://openapi.bixin.com/api/v2/bot.postForm
+
+* Content-Type: application/json
+* Params:
+* target_id: #发送对象的id
+* request_id:   请求消息id 用uuid4生成
+* conv_type: 会话类型, 可选[private,bot]
+* form:  详见form wiki
+* category: 类型（用于显示账单, 可选)
+
+请求示例:
+```
+curl -X POST \
+  https://openapi.bixin.com/api/v2/bot.postForm \
+  -H 'authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1' \
+  -H 'content-type: application/json' \
+  -d '{
+  "request_id": "1473e3b718asaasdfa123e290872322",
+  "target_id": "a573e67b760a44259dc0ee29087ade72",
+  "conv_type": "bot",
+  "id": "put-any-id-in-it",
+  "title": "A title as you see",
+  "form": [
+      {
+          "name": "field-1",
+          "label": "Im Label",
+          "prefix": "desc1",
+          "type": "num",
+          "suffix": "Bits",
+          "placeholder": "Im placeholder"
+      },
+      {
+          "name": "field-6",
+          "label": "field3",
+          "type": "select",
+          "options": { 
+             "opt1":  "Alice",
+             "opt2":  "Bob"
+          },
+          "required": true
+      },
+      {
+          "name": "field-2",
+          "prefix": "desc2",
+          "type": "text",
+          "value": "Im Default"
+      },
+      {
+          "name": "field-3",
+          "prefix": "Im toggle",
+          "type": "bool",
+          "value": "true"
+      },
+      {
+          "name": "field-4",
+          "prefix": "Im toggle",
+          "type": "date",
+          "value": "2011-03-98"
+      }
+      
+  ]
+}'
+```
+返回示例:
+```json
+{
+    "data": {
+        "request_id": "1473e3b718asaasdfa123e290872322",
+        "id": 83100,
+        "sender": {
+            "id": "f2c5609ae91c4a2ab20c4b196aac9b4a",
+            "avatar_url": "https://openapi.bixin.com/res/vendor_fin_dollar2.png",
+            "nickname": "Ghost bot",
+            "btc_address": "1Har9AL8QyRuQ5DiLfm6kFndscbVR6ctHG",
+            "gender": "",
+            "desc": "",
+            "conv_type": "bot",
+            "name": "bx_bot_ghost",
+            "menu": []
+        },
+        "created_at": "2017-08-15T03:46:34.895666",
+        "receiver": {
+            "id": "a573e67b760a44259dc0ee29087ade72",
+            "avatar_url": "https://openapi.bixin.com/upload/2017/07/14/348c0df261ff487698f797d416b4a847.png",
+            "nickname": "heid",
+            "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94",
+            "gender": "male",
+            "desc": "",
+            "conv_type": "private",
+            "name": "echo",
+            "menu": []
+        },
+        "prev_id": 83097,
+        "content": {
+            "id": "put-any-id-in-it",
+            "title": "A title as you see",
+            "form": [
+                {
+                    "placeholder": "Im placeholder",
+                    "type": "num",
+                    "name": "field-1",
+                    "prefix": "desc1",
+                    "label": "Im Label",
+                    "suffix": "Bits"
+                },
+                {
+                    "type": "text",
+                    "value": "Im Default",
+                    "name": "field-2",
+                    "prefix": "desc2"
+                },
+                {
+                    "type": "bool",
+                    "value": "true",
+                    "name": "field-3",
+                    "prefix": "Im toggle"
+                },
+                {
+                    "type": "date",
+                    "value": "2011-03-98",
+                    "name": "field-4",
+                    "prefix": "Im toggle"
+                },
+                {
+                    "options": {
+                        "opt2": "Bob",
+                        "opt1": "Alice"
+                    },
+                    "type": "select",
+                    "required": true,
+                    "label": "field3",
+                    "name": "field-6"
+                }
+            ]
+        },
+        "brief": "form",
+        "conv_type": "bot",
+        "is_mute": false,
+        "content_type": "form"
+    },
+    "ok": true
+}
+```
+用户提交消息内容示例:
+
+```json
+{
+    "data": {
+        "content": {
+            "id": "put-any-id-in-it",
+			"desc": "hello, I am desc",
+            "form": [
+                {
+                    "name": "field-1",
+                    "value": "1234"
+                },
+                {
+                    "name": "field-6",
+                    "value": "opt1"
+                },
+                {
+                    "name": "field-2",
+                    "value": "Im Default"
+                },
+                {
+                    "name": "field-3",
+                    "value": true
+                },
+                {
+                    "name": "field-4",
+                    "value": "2011-03-98"
+                }
+            ]
+        },
+        "conv_type": "private",
+        "is_mute": false,
+        "id": 83102,
+        "sender": {
+            "gender": "",
+            "id": "3ec336fa1e5b4df68e5967e397235eaa",
+            "menu": [],
+            "desc": "",
+            "conv_type": "private",
+            "avatar_url": "http://127.0.0.1:9999/res/user_profile_default2.png",
+            "name": "tw123456",
+            "nickname": "tw123456",
+            "btc_address": "1Hwbb4xdtcuvMVUCZuecGKqMcB6wDyJ6HP"
+        },
+        "brief": "submit_form",
+        "request_id": "1573e3b718a1aasdfa123e290872322",
+        "created_at": "2017-08-15T04:02:04.353991",
+        "content_type": "submit_form",
+        "prev_id": 83099,
+        "receiver": {
+            "gender": "male",
+            "id": "a573e67b760a44259dc0ee29087ade72",
+            "menu": [],
+            "desc": "",
+            "conv_type": "private",
+            "avatar_url": "https://openapi.bixin.com/upload/2017/07/14/348c0df261ff487698f797d416b4a847.png",
+            "name": "echo",
+            "nickname": "heid",
+            "btc_address": "1vkJV6bnJdbjocerXjLJkc3tEsjmEjh94"
+        }
+    },
+    "ok": true
+}
+```
+
+### 设置Menu
+
+POST https://openapi.bixin.com/api/v2/bot.setMenu
+
+* Content-Type: application/json
+* Params:
+* desc: 描述字典（支持多语言: en_US, zh_Hans)
+* action: 跳转连接或者 event 如: https://bixin.com
+* icon_url: 图标url
+
+请求http示例:
+```
+POST /api/v2/bot.setMenu HTTP/1.1
+Host: openapi.bixin.com
+Content-Type: application/json
+Authorization: Basic YnhfYm90X2dob3N0OjJhNzM0Y2UxM2RjYjRiYjA5MmUzNWQwZWJjY2I2MjQ1
+
+[
+	{
+	 "desc": {
+		"en_US": "App Site",
+		"zh_Hans": "应用网站"
+	 },
+	 "action": "https://bixin.com",
+	 "icon_url": "https://app.bixin.com/res/default_bot_action_icon.png"
+	}
+]
 ```
