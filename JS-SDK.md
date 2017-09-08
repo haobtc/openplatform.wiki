@@ -93,6 +93,17 @@ bixin.openPay({
   amount: '1.05 BTC',
   recipientAddr: '15Rxxxxx',
   note: 'pay to friend'，
+  category: data.category,
+  arg0: data.arg0,
+  arg1: data.arg1,
+  arg2: data.arg2,
+  arg3: data.arg3,
+  arg4: data.arg4,
+  arg5: data.arg5,
+  arg6: data.arg6,
+  arg7: data.arg7,
+  arg8: data.arg8,
+  arg9: data.arg9,
   success: function(res) {
   },
   error: function(err) {
