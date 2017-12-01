@@ -12,5 +12,5 @@
 
 1. [oauth2](https://github.com/haobtc/openplatform/wiki/Oauth2)
 
-1. [实例](https://github.com/haobtc/openplatform/wiki/%E6%89%AB%E6%8F%8F%E4%BA%8C%E7%BB%B4%E7%A0%81%E5%BF%AB%E9%80%9F%E4%BB%98%E8%B4%A6)
+1. [实例-扫码支付](https://github.com/haobtc/openplatform/wiki/%E6%89%AB%E6%8F%8F%E4%BA%8C%E7%BB%B4%E7%A0%81%E5%BF%AB%E9%80%9F%E4%BB%98%E8%B4%A6)
 
