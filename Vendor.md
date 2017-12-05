@@ -123,31 +123,6 @@ GET https://bixin.com/platform/token/?vendor=hello&secret=09cbdbb7be8a46dc8949c9
 
 ### 用户
 
-#### 更新Vendor用户的账户余额
-
-``` 
-POST https://bixin.com/platform/api/v1/user/:userid/fund?access_token=30e57a621fa2474c914ac7ca6c85cc18
-```
-
-参数：
-
-| 名称(name) | 描述(description) |
-| --------- | ----------------- |
-| access_token | API Token |
-| currency | 必填(BTC、CNY).| 
-| cash | 必填.| 
-| hold | 选填.| 
-
-返回： 
-
-```
-{
-    "currency": "BTC",
-    "hold": "10",
-    "cash": "10"
-}
-```
-
 #### 获得绑定Vendor的用户列表
 
 ```
