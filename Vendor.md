@@ -269,6 +269,41 @@ POST https://bixin.com/platform/api/v1/withdraw/create
 }
 ```
 
+### 向地址转账(Transfer)
+
+``` 
+POST https://bixin.com/platform/api/v1/withdraw/address
+```
+
+参数：
+
+| 名称(name) | 描述(description) |
+| --------- | ----------------- |
+| access_token | API Token |
+| currency | 必填 | 
+| address | 必填 | 
+| amount | 必填 | 
+| client_uuid | 必填 | 
+| note | 选填 | 
+
+返回： 
+
+```
+{
+    u'status': u'SUCCESS',
+    u'category': u'',
+    u'vendor': u'abc_com_pool',
+    u'client_uuid': u'd850a0df32c84767bcaf0b97575f3517',
+    u'args': {},
+    u'note': u'2017-12-12payment',
+    u'currency': u'BTC',
+    u'amount': u'-0.00345678',
+    u'user.id': 1,
+    u'id': 219352,
+    u'reply_transfer_id': 0
+}
+```
+
 #### 获得Vendor全部转账列表
 
 ```
