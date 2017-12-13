@@ -303,6 +303,7 @@ POST https://bixin.com/platform/api/v1/withdraw/address
     u'reply_transfer_id': 0
 }
 ```
+注意事项：这里client_uuid是防止重复转账的序列号，多个请求如果是同一个client_uuid，只会执行一次转账
 
 #### 获得Vendor全部转账列表
 
