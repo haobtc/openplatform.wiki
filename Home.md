@@ -9,4 +9,4 @@
 
 或者加入我们的QQ群：[629144609](https://jq.qq.com/?_wv=1027&k=4Ax5YY6)
 
-到[这里](https://im.bixin.com) 安装币信app
+到[这里](https://bixin.im) 安装币信app
